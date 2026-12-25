@@ -8,7 +8,7 @@ export interface CaseStudy {
   tagline: string;
   /** Shown in search results and link previews. */
   description: string;
-  sections: { title: string; paragraphs: string[] }[];
+  sections: { title: string; paragraphs: string[]; link?: { text: string; href: string } }[];
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -49,7 +49,9 @@ export const caseStudies: CaseStudy[] = [
         title: "The result",
         paragraphs: [
           "More than 50 GitHub stars and about 5,000 release downloads. The 93 end-to-end tests run on every push, and each problem found on a console gets its own test.",
+          "Another open-source PS5 theme manager, ProsperoThemes, ported the project's ATRAC9 audio encoder to C# for its home music feature, and credits it.",
         ],
+        link: { text: "See the credit in ProsperoThemes", href: "https://github.com/Darkatek7/ProsperoThemes#license" },
       },
       {
         title: "What's still open",
