@@ -28,6 +28,14 @@ const ResumePreview = ({ className, children }: { className: string; children: R
     setOpen(true);
   };
 
+  /** The viewer has no link-target option, so set it as the link is clicked. Email links stay as they are. */
+  const openInNewTab = (event: MouseEvent) => {
+    const target = (event.target as Element).closest<HTMLAnchorElement>('a[href^="http"]');
+    if (!target) return;
+    target.target = "_blank";
+    target.rel = "noopener noreferrer";
+  };
+
   return (
     <>
       <a ref={link} href={RESUME} onClick={preview} aria-haspopup="dialog" className={className}>
@@ -53,7 +61,7 @@ const ResumePreview = ({ className, children }: { className: string; children: R
               Open file
             </a>
           </header>
-          <div className="min-h-0 flex-1">
+          <div className="min-h-0 flex-1" onClickCapture={openInNewTab}>
             <Suspense fallback={<Message>Opening preview…</Message>}>
               <ResumeViewer url={RESUME} fallback={failed} />
             </Suspense>
