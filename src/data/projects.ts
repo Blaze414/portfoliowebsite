@@ -124,7 +124,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
       {
         title: "Knowledge Base",
         description:
-          "Help centre where articles are typed content modules, validated at build time and indexed automatically. Has fuzzy search, interactive walkthroughs and a rate-limited contact form.",
+          "Help centre developed during my RTOLogic internship, shared with permission and sample content. Articles are validated at build time and indexed automatically, with fuzzy search and interactive walkthroughs.",
         tech: ["TanStack Start", "React", "Tailwind CSS", "TypeScript"],
         github: "https://github.com/Blaze414/knowledge-base",
         site: { label: "Live demo", url: "https://knowledge-base-seven-sooty.vercel.app/" },
@@ -132,7 +132,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
       {
         title: "Blog",
         description:
-          "Publishing platform with no admin panel or database. Drop a folder of files on disk and the site validates and publishes it, with in-page previews for Word, PDF and Excel.",
+          "Publishing platform developed during my RTOLogic internship, shared with permission and sample content. There is no admin panel or database: drop a folder of files on disk and the site validates and publishes it, with in-page previews for Word, PDF and Excel.",
         tech: ["Next.js", "React", "Sharp", "TypeScript"],
         github: "https://github.com/Blaze414/Blog",
         site: { label: "Live demo", url: "https://blog-two-alpha-57.vercel.app/" },

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, MapPin, Github } from "lucide-react";
+import { Mail, MapPin, Github, Linkedin, FileText } from "lucide-react";
 
 const Contact = () => (
   <section id="contact" className="py-16 md:py-28 px-6">
@@ -14,7 +14,7 @@ const Contact = () => (
           Let's talk
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-10 max-w-lg mx-auto">
-          I'm currently looking for new opportunities. Whether you have a question
+          I'm looking for software engineering roles, with relocation or remote. Whether you have a question
           or just want to say hi, I'd love to hear from you.
         </p>
       </motion.div>
@@ -42,6 +42,22 @@ const Contact = () => (
           <Github className="w-4 h-4" />
           GitHub
         </a>
+        <a
+          href="https://www.linkedin.com/in/al-zadid-yusuf-950a39264/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 px-6 py-3 border border-border text-foreground font-medium rounded-sm hover:border-primary hover:text-primary transition-colors duration-200"
+        >
+          <Linkedin className="w-4 h-4" />
+          LinkedIn
+        </a>
+        <a
+          href="/Al-Zadid-Yusuf-Resume.pdf"
+          className="flex items-center gap-2 px-6 py-3 border border-border text-foreground font-medium rounded-sm hover:border-primary hover:text-primary transition-colors duration-200"
+        >
+          <FileText className="w-4 h-4" />
+          Résumé
+        </a>
       </motion.div>
 
       <motion.div
@@ -52,7 +68,7 @@ const Contact = () => (
         className="flex items-center justify-center gap-2 text-muted-foreground"
       >
         <MapPin className="w-3.5 h-3.5" />
-        Melbourne, Victoria, Australia
+        Open to roles worldwide
       </motion.div>
     </div>
   </section>

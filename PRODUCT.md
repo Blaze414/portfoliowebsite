@@ -24,10 +24,10 @@ Home page with sections: Hero, Projects, About, Skills, Certifications, Contact.
 - Light/dark theme toggle is an existing feature — preserve it.
 
 ## Brand Commitments
-Name: Al Zadid Yusuf. Title: Software Engineer, based in Melbourne. B.Eng (Honours) Software, Swinburne University of Technology (2021–2024).
+Name: Al Zadid Yusuf. Title: Software Engineer, moving to Dhaka in January 2027 and open to roles worldwide. B.Eng (Honours) Software, Swinburne University of Technology (2021–2024).
 
 ## Evidence on Hand
-Real experience: Research Assistant Intern (Haemograph Pty), Junior IT All Rounder Intern (AAKonsult Pty). Real project and skill content lives in `src/data/projects.ts`, `src/data/skills.ts` and `src/components/Certifications.tsx`. The case studies in `src/data/caseStudies.ts` come from those repos' own docs. No press or testimonials — do not invent any.
+Real experience: Software Engineer Intern (RTOLogic), Research Assistant Intern (Haemograph Pty), Junior IT All Rounder Intern (AAKonsult Pty). Real project and skill content lives in `src/data/projects.ts`, `src/data/skills.ts` and `src/components/Certifications.tsx`. The case studies in `src/data/caseStudies.ts` come from those repos' own docs. No press or testimonials — do not invent any.
 
 ## Product Principles
 - Credibility over decoration: every visual flourish must still read as "this person ships real, production-grade work."

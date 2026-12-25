@@ -19,7 +19,7 @@ const caseStudyPages = (): Plugin => ({
       };
       swap("Al Zadid Yusuf — Software Engineer", `${project} case study — Al Zadid Yusuf`);
       swap(
-        "Software engineer in Melbourne building web and mobile apps, IoT systems, and native software for consoles and phones.",
+        "Software engineer open to roles worldwide, building web and mobile apps, IoT systems, and native software for consoles and phones.",
         description
       );
       swap('vercel.app/"', `vercel.app/work/${slug}"`);

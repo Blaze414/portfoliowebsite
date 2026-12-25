@@ -7,7 +7,7 @@ const Hero = () => (
       <ParticleName />
 
       <p className="font-display font-bold text-4xl md:text-5xl leading-none tracking-tight text-foreground mb-5">
-        Software engineer in <span className="text-primary">Melbourne</span>
+        Software engineer, <span className="text-primary">open to roles worldwide</span>
       </p>
       <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mb-10 text-pretty">
         I build web and mobile apps, IoT systems, and native software for
@@ -31,6 +31,12 @@ const Hero = () => (
             Get in touch
           </a>
         </Magnetic>
+        <a
+          href="/Al-Zadid-Yusuf-Resume.pdf"
+          className="inline-block py-3 font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200"
+        >
+          Résumé (PDF)
+        </a>
       </div>
     </div>
   </section>

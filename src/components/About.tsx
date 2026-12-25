@@ -15,7 +15,7 @@ const About = () => (
           className="space-y-5"
         >
           <p className="text-muted-foreground leading-relaxed">
-            I'm a graduate software engineer based in Melbourne with a Bachelor of
+            I'm a software engineer with a Bachelor of
             Engineering (Honours) in Software from Swinburne University of Technology.
             I love building real products end-to-end — from frontend interfaces and
             mobile apps to backend APIs, cloud services, and IoT systems.
@@ -49,6 +49,17 @@ const About = () => (
             <div className="space-y-4">
               <div className="border-l-2 border-border pl-4">
                 <p className="font-medium text-foreground">
+                  Software Engineer Intern
+                </p>
+                <p className="text-sm text-muted-foreground mt-0.5">
+                  RTOLogic · May – Aug 2026
+                </p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Tested RTO Radar and reported 300+ bugs, developed a knowledge base and blog, wrote client guides
+                </p>
+              </div>
+              <div className="border-l-2 border-border pl-4">
+                <p className="font-medium text-foreground">
                   Research Assistant Intern
                 </p>
                 <p className="text-sm text-muted-foreground mt-0.5">
@@ -74,6 +85,15 @@ const About = () => (
 
           <div>
             <h3 className="font-display text-2xl font-bold tracking-tight mb-4">Education</h3>
+            <div className="space-y-4">
+            <div className="border-l-2 border-border pl-4">
+              <p className="font-medium text-foreground">
+                Professional Year in Engineering
+              </p>
+              <p className="text-sm text-muted-foreground mt-0.5">
+                Engineers Australia · Aug 2025 – Aug 2026
+              </p>
+            </div>
             <div className="border-l-2 border-border pl-4">
               <p className="font-medium text-foreground">
                 B.Eng (Honours) — Software
@@ -81,6 +101,7 @@ const About = () => (
               <p className="text-sm text-muted-foreground mt-0.5">
                 Swinburne University of Technology · 2021 – 2024
               </p>
+            </div>
             </div>
           </div>
         </motion.div>
