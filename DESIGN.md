@@ -99,7 +99,7 @@ Corners are 2px. Borders are one hairline. The crosshair mark appears on a featu
 ## Components
 
 - **Hero name:** drawn on a canvas as a particle grid that moves away from the cursor. The first frame must be legible without `requestAnimationFrame`, because browsers pause it in background tabs. The real `h1` stays in the DOM.
-- **Project links:** say "Source", "Live demo" or "Website". A marketing page is never called a demo.
+- **Project links:** say "Case study", "Source", "Live demo" or "Website". A marketing page is never called a demo.
 - **Navigation:** the header marks the current section with a sliding orange underline. Links above the projects jump to each group.
 - **Motion:** the name assembles once on load, then sleeps until the cursor returns. Heading rules draw in from the left and featured cards fade in one after another. Everything respects `prefers-reduced-motion`.
 

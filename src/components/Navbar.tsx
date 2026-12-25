@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -13,6 +14,9 @@ const navItems = [
 ];
 
 const Navbar = () => {
+  const { pathname } = useLocation();
+  // Empty on the home page, where the links are plain fragments.
+  const homePrefix = pathname === "/" ? "" : "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState<string>();
@@ -21,6 +25,7 @@ const Navbar = () => {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
+      if (homePrefix) return; // The sections are only on the home page.
       // The last section can be too short to reach the reading line on tall screens.
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       const line = atBottom ? Infinity : window.innerHeight * 0.4;
@@ -35,7 +40,7 @@ const Navbar = () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [homePrefix]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -58,7 +63,7 @@ const Navbar = () => {
     >
       <div className="px-6">
       <div className="max-w-6xl mx-auto h-16 flex items-center justify-between">
-        <a href="#" className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+        <a href={homePrefix || "#"} className="font-display text-2xl font-extrabold tracking-tight text-foreground">
           Al Zadid Yusuf
         </a>
 
@@ -67,7 +72,7 @@ const Navbar = () => {
           {navItems.map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={homePrefix + item.href}
               aria-current={active === item.href ? "location" : undefined}
               className="relative py-3 text-sm font-medium text-muted-foreground aria-[current]:text-foreground hover:text-primary transition-colors duration-200"
             >
@@ -127,7 +132,7 @@ const Navbar = () => {
               {navItems.map((item) => (
                 <a
                   key={item.label}
-                  href={item.href}
+                  href={homePrefix + item.href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={active === item.href ? "location" : undefined}
                   className="font-medium text-foreground aria-[current]:text-primary hover:text-primary py-3 transition-colors duration-200"

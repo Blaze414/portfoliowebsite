@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, FileText, Github } from "lucide-react";
+import { caseStudies } from "@/data/caseStudies";
 import { featuredProjects, projectGroups, type FeaturedProject, type Project } from "@/data/projects";
 import SectionHeading from "./SectionHeading";
 import { Spotlight } from "./ui/spotlight";
 
-const linkClass =
+export const linkClass =
   "inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200";
 
-const ProjectLinks = ({ project }: { project: Project }) => (
+export const ProjectLinks = ({ project }: { project: Project }) => (
   <div className="flex flex-wrap gap-x-5">
     {project.github && (
       <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -26,7 +27,9 @@ const ProjectLinks = ({ project }: { project: Project }) => (
 
 const groupId = (name: string) => name.toLowerCase().replace(/ /g, "-");
 
-const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; index: number; lead: boolean }) => (
+const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; index: number; lead: boolean }) => {
+  const study = caseStudies.find((c) => c.project === project.title);
+  return (
   <motion.article
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -53,13 +56,20 @@ const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; inde
         </h3>
         <p className="text-muted-foreground leading-relaxed mb-4 text-pretty">{project.description}</p>
         <p className="font-mono text-[13px] leading-relaxed text-muted-foreground mb-3">{project.tech.join(", ")}</p>
-        <div className={lead ? "" : "mt-auto"}>
+        <div className={`flex flex-wrap gap-x-5 ${lead ? "" : "mt-auto"}`}>
+          {study && (
+            <a href={`/work/${study.slug}`} className={linkClass}>
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              Case study<span className="sr-only"> for {project.title}</span>
+            </a>
+          )}
           <ProjectLinks project={project} />
         </div>
       </div>
     </div>
   </motion.article>
-);
+  );
+};
 
 const ProjectRow = ({ project }: { project: Project }) => (
   <li className="grid md:grid-cols-[15rem_1fr_13rem] gap-x-8 gap-y-2 py-5 border-t border-border">
