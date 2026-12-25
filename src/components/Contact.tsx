@@ -25,7 +25,7 @@ const Contact = () => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+        className="flex flex-col sm:flex-row sm:flex-wrap lg:-mx-12 items-center justify-center gap-4 mb-12"
       >
         <a
           href="mailto:yusufalzadid@gmail.com"
@@ -51,6 +51,17 @@ const Contact = () => (
         >
           <Linkedin className="w-4 h-4" />
           LinkedIn
+        </a>
+        <a
+          href="https://x.com/Al85685Al"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 px-6 py-3 border border-border text-foreground font-medium rounded-sm hover:border-primary hover:text-primary transition-colors duration-200"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          X
         </a>
         <ResumePreview
           className="flex items-center gap-2 px-6 py-3 border border-border text-foreground font-medium rounded-sm hover:border-primary hover:text-primary transition-colors duration-200"
