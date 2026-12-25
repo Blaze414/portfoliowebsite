@@ -4,19 +4,19 @@ export const skillGroups = [
     items: ["React", "Next.js", "Vue.js", "TypeScript", "Tailwind CSS", "HTML/CSS"],
   },
   {
-    category: "Mobile & Desktop",
-    items: ["Flutter", "Dart", "Swift", "SwiftUI", "Java", "C++", "Nintendo Switch (libnx)"],
+    category: "Mobile and desktop",
+    items: ["Flutter", "Dart", "React Native", "Swift", "SwiftUI", "Java"],
   },
   {
-    category: "Backend & Cloud",
-    items: ["AWS Lambda", "EC2", "S3", "DynamoDB", "Docker", "Kubernetes"],
+    category: "Systems and embedded",
+    items: ["C/C++", "Nintendo Switch (libnx)", "ESP32", "MicroPython", "MQTT", "Arduino", "Raspberry Pi", "ThingsBoard"],
   },
   {
-    category: "IoT & Embedded",
-    items: ["ESP32", "MicroPython", "MQTT", "Arduino", "Raspberry Pi", "Thingsboard"],
+    category: "Backend and cloud",
+    items: ["Python", "PHP", "Supabase", "AWS Lambda", "EC2", "S3", "DynamoDB"],
   },
   {
-    category: "Data & DevOps",
-    items: ["PostgreSQL", "MongoDB", "Terraform", "GitHub Actions", "CI/CD", "Jenkins"],
+    category: "Data and DevOps",
+    items: ["PostgreSQL", "MongoDB", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "CI/CD", "Jenkins"],
   },
 ];

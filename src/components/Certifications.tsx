@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Award, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 import { Spotlight } from "./ui/spotlight";
 
 interface Certification {
@@ -20,21 +21,17 @@ const certifications: Certification[] = [
   { name: "Salesforce Essential Training", issuer: "LinkedIn", link: "https://www.linkedin.com/learning/certificates/344f8123c04544a4aa4ee4fb231d9debb0c0b2713b938d0b6a5a9bdb00e17f00?trk=flagship-lil_details_mobile_certification" },
 ];
 
-const CertCard = ({ cert, index }: { cert: Certification; index: number }) => {
+const CertCard = ({ cert }: { cert: Certification }) => {
   const inner = (
     <>
       <Spotlight size={160} />
-      <span className="relative z-10 font-mono text-[10px] text-muted-foreground/60 shrink-0 mt-0.5 tabular">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <Award className="relative z-10 w-4 h-4 mt-0.5 text-primary shrink-0" />
       <div className="relative z-10 flex-1 min-w-0">
-        <p className="text-sm font-medium text-foreground leading-snug">
+        <p className="font-medium text-foreground leading-snug">
           {cert.name}
         </p>
-        <p className="text-xs font-mono text-muted-foreground mt-1">{cert.issuer}</p>
+        <p className="text-sm text-muted-foreground mt-1">{cert.issuer}</p>
       </div>
-      <ExternalLink className="relative z-10 w-3.5 h-3.5 shrink-0 mt-0.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+      <ExternalLink className="relative z-10 w-4 h-4 shrink-0 mt-1 text-muted-foreground group-hover:text-primary transition-colors duration-200" />
     </>
   );
 
@@ -50,20 +47,9 @@ const CertCard = ({ cert, index }: { cert: Certification; index: number }) => {
 };
 
 const Certifications = () => (
-  <section id="certifications" className="py-24 md:py-32 px-6">
+  <section id="certifications" className="py-16 md:py-28 px-6">
     <div className="max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="flex items-end justify-between gap-6 mb-16 pb-4 border-b border-border"
-      >
-        <h2 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight">Credentials</h2>
-        <span className="font-mono text-xs text-muted-foreground tracking-widest mb-1 shrink-0">
-          DOC/CERTS · {String(certifications.length).padStart(2, "0")}
-        </span>
-      </motion.div>
+      <SectionHeading>Credentials</SectionHeading>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {certifications.map((cert, i) => (
@@ -74,7 +60,7 @@ const Certifications = () => (
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: i * 0.04 }}
           >
-            <CertCard cert={cert} index={i} />
+            <CertCard cert={cert} />
           </motion.div>
         ))}
       </div>

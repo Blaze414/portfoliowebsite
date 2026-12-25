@@ -22,14 +22,8 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <motion.nav
+    <motion.header
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -39,21 +33,21 @@ const Navbar = () => {
           : "bg-background/0 border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" className="font-mono text-sm font-medium text-foreground tracking-widest">
-          AZY<span className="text-primary">.</span>01
+      <div className="px-6">
+      <div className="max-w-6xl mx-auto h-16 flex items-center justify-between">
+        <a href="#" className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+          Al Zadid Yusuf
         </a>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item, i) => (
+        <nav aria-label="Main" className="hidden md:flex items-center gap-6 lg:gap-8">
+          {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              onClick={(e) => handleClick(e, item.href)}
-              className="font-mono text-xs tracking-wide text-muted-foreground hover:text-primary transition-colors duration-200"
+              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
             >
-              {String(i + 1).padStart(2, "0")}/{item.label}
+              {item.label}
             </a>
           ))}
           <Magnetic range={70} intensity={0.3}>
@@ -61,25 +55,29 @@ const Navbar = () => {
               href="https://github.com/Blaze414"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-xs font-mono px-4 py-2 border border-border text-foreground hover:border-primary hover:text-primary active:scale-[0.96] transition-[border-color,color,scale] duration-200"
+              className="inline-block text-sm font-medium px-4 py-2 border border-border text-foreground hover:border-primary hover:text-primary active:scale-[0.96] transition-[border-color,color,scale] duration-200"
             >
-              GITHUB
+              GitHub
             </a>
           </Magnetic>
           <ThemeToggle />
-        </div>
+        </nav>
 
         {/* Mobile toggle */}
         <div className="flex md:hidden items-center gap-1">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen((v) => !v)}
-            className="p-2 -mr-2 text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Toggle menu"
+            className="grid place-items-center w-11 h-11 -mr-3 text-muted-foreground hover:text-primary transition-colors"
+            aria-label="Menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
+      </div>
+
       </div>
 
       {/* Mobile menu */}
@@ -90,32 +88,33 @@ const Navbar = () => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
+            id="mobile-menu"
             className="md:hidden overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl"
           >
-            <div className="flex flex-col gap-1 px-6 py-4">
-              {navItems.map((item, i) => (
+            <nav aria-label="Main" className="flex flex-col gap-1 px-6 py-4">
+              {navItems.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={(e) => handleClick(e, item.href)}
-                  className="font-mono text-xs tracking-wide text-muted-foreground hover:text-primary py-2.5 transition-colors duration-200"
+                  onClick={() => setMobileOpen(false)}
+                  className="font-medium text-foreground hover:text-primary py-3 transition-colors duration-200"
                 >
-                  {String(i + 1).padStart(2, "0")}/{item.label}
+                  {item.label}
                 </a>
               ))}
               <a
                 href="https://github.com/Blaze414"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono px-4 py-2 mt-2 border border-border text-foreground hover:border-primary hover:text-primary transition-colors duration-200 text-center"
+                className="font-medium px-4 py-3 mt-2 border border-border text-foreground hover:border-primary hover:text-primary transition-colors duration-200 text-center"
               >
-                GITHUB
+                GitHub
               </a>
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </motion.header>
   );
 };
 

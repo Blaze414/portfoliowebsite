@@ -27,7 +27,7 @@ Single-page site, sections: Hero, About, Skills, Projects, Certifications, Conta
 Name: Al Zadid Yusuf. Title: Software Engineer, based in Melbourne. B.Eng (Honours) Software, Swinburne University of Technology (2021–2024).
 
 ## Evidence on Hand
-Real experience: Research Assistant Intern (Haemograph Pty), Junior IT All Rounder Intern (AAKonsult Pty). Real project/skill content lives in `src/components/Projects.tsx`, `Skills.tsx`, `Certifications.tsx`. No case studies, press, or testimonials — do not invent any.
+Real experience: Research Assistant Intern (Haemograph Pty), Junior IT All Rounder Intern (AAKonsult Pty). Real project and skill content lives in `src/data/projects.ts`, `src/data/skills.ts` and `src/components/Certifications.tsx`. No case studies, press, or testimonials — do not invent any.
 
 ## Product Principles
 - Credibility over decoration: every visual flourish must still read as "this person ships real, production-grade work."

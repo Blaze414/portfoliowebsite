@@ -1,46 +1,20 @@
-import { motion } from "framer-motion";
 import { skillGroups } from "@/data/skills";
+import SectionHeading from "./SectionHeading";
 
 const Skills = () => (
-  <section id="skills" className="py-24 md:py-32 px-6">
+  <section id="skills" className="py-16 md:py-28 px-6">
     <div className="max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="flex items-end justify-between gap-6 mb-16 pb-4 border-b border-border"
-      >
-        <h2 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight">Tech Stack</h2>
-        <span className="font-mono text-xs text-muted-foreground tracking-widest mb-1 shrink-0">
-          DOC/STACK
-        </span>
-      </motion.div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 divide-border border border-border">
-        {skillGroups.map((group, i) => (
-          <motion.div
-            key={group.category}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: i * 0.06 }}
-            className={`p-5 ${i > 0 ? "sm:border-l border-border" : ""}`}
-          >
-            <h3 className="text-[11px] font-mono text-primary tracking-widest mb-4">
-              {String(i + 1).padStart(2, "0")} — {group.category.toUpperCase()}
-            </h3>
-            <ul className="space-y-2">
+      <SectionHeading>Tech stack</SectionHeading>
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10">
+        {skillGroups.map((group) => (
+          <div key={group.category}>
+            <h3 className="font-semibold text-foreground mb-3">{group.category}</h3>
+            <ul className="space-y-2 text-muted-foreground">
               {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200"
-                >
-                  {item}
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>

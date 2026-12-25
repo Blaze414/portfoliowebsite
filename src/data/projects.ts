@@ -1,0 +1,223 @@
+import bbtube from "@/assets/projects/bbtube.webp";
+import hrOnboarding from "@/assets/projects/hr-onboarding.webp";
+import mameNx from "@/assets/projects/mame-nx.webp";
+import ps5Themes from "@/assets/projects/ps5-themes.webp";
+
+export interface Project {
+  title: string;
+  description: string;
+  tech: string[];
+  github?: string;
+  /** A running demo or the project's own website. */
+  site?: { label: "Live demo" | "Website"; url: string };
+}
+
+export interface FeaturedProject extends Project {
+  image: { src: string; alt: string; width: number; height: number };
+}
+
+export const featuredProjects: FeaturedProject[] = [
+  {
+    title: "PS5 Themes",
+    description:
+      "Custom home-screen themes for jailbroken PS5 consoles: backgrounds, icons, sounds, fonts and music, managed from the console, a phone or a computer. Themes are read-only overlays held in memory, so stopping the plugin returns the console to stock. More than 50 stars on GitHub.",
+    tech: ["C", "JavaScript", "Python", "PS5 homebrew"],
+    github: "https://github.com/Blaze414/ps5-theme",
+    image: {
+      src: ps5Themes,
+      alt: "The Themes App on a PS5, with a row of themes to choose from and a QR code for editing on a phone",
+      width: 1280,
+      height: 720,
+    },
+  },
+  {
+    title: "HR Onboarding",
+    description:
+      "Proof-of-concept HR platform with a Next.js workspace for HR and a React Native app for employees. Both share one Supabase backend with row-level security on every table and a full audit trail.",
+    tech: ["Next.js", "React Native", "Expo", "Supabase", "TypeScript"],
+    github: "https://github.com/Blaze414/HR-Onboarding",
+    image: {
+      src: hrOnboarding,
+      alt: "HR Onboarding desktop dashboard showing organisation progress, course completion and onboarding status with demo data",
+      width: 1200,
+      height: 750,
+    },
+  },
+  {
+    title: "MAME NX Reborn 2003 Plus",
+    description:
+      "Standalone Nintendo Switch arcade emulator built on MAME2003-Plus, with no RetroArch or libretro at runtime. Adds a Switch system layer, a native game library, save states and performance management. Registers 5,238 of the core's 5,279 drivers.",
+    tech: ["C/C++", "Nintendo Switch", "libnx", "devkitA64"],
+    github: "https://github.com/Blaze414/mame-nx-reborn-MAME-2003-Plus",
+    image: {
+      src: mameNx,
+      alt: "MAME NX Reborn settings screen on Nintendo Switch, with the General category selected",
+      width: 1152,
+      height: 720,
+    },
+  },
+  {
+    title: "bbtube",
+    description:
+      "Native YouTube app for the BlackBerry Bold 9780. A Java ME client draws every screen in the OS 6 style, while a Python server on a Mac searches, converts and streams video in a format the phone can decode.",
+    tech: ["Java ME", "Python", "Invidious", "H.264"],
+    github: "https://github.com/Blaze414/bbtube",
+    image: {
+      src: bbtube,
+      alt: "Four bbtube screens from a BlackBerry Bold 9780: home, typing a search, a video page and conversion progress",
+      width: 1178,
+      height: 736,
+    },
+  },
+];
+
+export const projectGroups: { name: string; projects: Project[] }[] = [
+  {
+    name: "Consoles and devices",
+    projects: [
+      {
+        title: "postmarketOS on the Xiaomi 12 Pro",
+        description:
+          "Mainline Linux port derived from the existing Xiaomi 12 port. Display, touch, GPU, Wi-Fi and Bluetooth work. Internal speakers, modem and camera do not yet.",
+        tech: ["C", "Shell", "Python", "Linux kernel"],
+        github: "https://github.com/Blaze414/postmarketOS-zeus",
+      },
+      {
+        title: "LumiTube",
+        description:
+          "YouTube app for Windows 10 Mobile, built for the Lumia 640. A signed UWP client for Invidious with HD playback, captions, subscriptions and history.",
+        tech: ["JavaScript", "UWP", "dash.js"],
+        github: "https://github.com/Blaze414/lumitube",
+      },
+      {
+        title: "wdp-relay",
+        description:
+          "Opens a Windows 10 Mobile phone's Device Portal in a modern browser on a Mac by relaying its outdated TLS. Includes an apps manager page and needs only the Python standard library.",
+        tech: ["Python", "HTML", "CSS"],
+        github: "https://github.com/Blaze414/wdp-relay",
+      },
+      {
+        title: "Lumia 520 unbrick",
+        description:
+          "Recovers a Lumia 520 from Qualcomm emergency download mode on macOS by rewriting its bootloader chain. Checks root keys before it writes, and was tested end to end on one phone.",
+        tech: ["Python", "USB", "Qualcomm DMSS"],
+        github: "https://github.com/Blaze414/lumia520-unbrick",
+      },
+      {
+        title: "MAME NX Reborn Edition",
+        description:
+          "Controller-first launcher and pause interface for the MAME 0.72 core on Nintendo Switch, with cached artwork, save slots and per-game options.",
+        tech: ["C/C++", "libnx", "OpenGL"],
+        github: "https://github.com/Blaze414/mame-nx-reborn-edition",
+      },
+      {
+        title: "Smart Home IoT Solution",
+        description:
+          "Device-to-cloud monitoring with Arduino, Raspberry Pi and ThingsBoard, using MQTT for data and real-time alerts.",
+        tech: ["Arduino", "Raspberry Pi", "ThingsBoard", "MQTT"],
+      },
+    ],
+  },
+  {
+    name: "Web",
+    projects: [
+      {
+        title: "Knowledge Base",
+        description:
+          "Help centre where articles are typed content modules, validated at build time and indexed automatically. Has fuzzy search, interactive walkthroughs and a rate-limited contact form.",
+        tech: ["TanStack Start", "React", "Tailwind CSS", "TypeScript"],
+        github: "https://github.com/Blaze414/knowledge-base",
+        site: { label: "Live demo", url: "https://knowledge-base-seven-sooty.vercel.app/" },
+      },
+      {
+        title: "Blog",
+        description:
+          "Publishing platform with no admin panel or database. Drop a folder of files on disk and the site validates and publishes it, with in-page previews for Word, PDF and Excel.",
+        tech: ["Next.js", "React", "Sharp", "TypeScript"],
+        github: "https://github.com/Blaze414/Blog",
+        site: { label: "Live demo", url: "https://blog-two-alpha-57.vercel.app/" },
+      },
+      {
+        title: "Digital Twin Platform",
+        description:
+          "Capstone project: real-time environmental simulations with AWS IoT Core and Cesium ion on a microservices architecture, for predictive disaster management.",
+        tech: ["AWS IoT Core", "Cesium", "DynamoDB"],
+        github: "https://github.com/BrankoRoknic/DigitalTwin",
+      },
+      {
+        title: "Animal Shelter Manager",
+        description:
+          "Single-shelter reimplementation of the open-source original, covering animals, medical records, finances, reports and an activity dashboard.",
+        tech: ["React", "TypeScript", "Python", "SQLite"],
+        github: "https://github.com/Blaze414/AnimalShelterManager-React",
+        site: { label: "Live demo", url: "https://animalsheltermanager-react.onrender.com" },
+      },
+      {
+        title: "Grocery Web App",
+        description:
+          "Full-stack shop with a PHP backend on AWS RDS, a dynamic cart, AJAX updates and payment processing with prepared statements.",
+        tech: ["PHP", "MySQL", "JavaScript", "AWS RDS"],
+        github: "https://github.com/Blaze414/Grocery-Web-App",
+        site: { label: "Live demo", url: "https://grocery-web-app-xgtr.onrender.com/index.php" },
+      },
+      {
+        title: "SRM Batch Memory Page",
+        description:
+          "Memory site for the Scholastica Mirpur Batch 20 with gallery, music and photography pages, in plain HTML, CSS and JavaScript.",
+        tech: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/Dhrubo20/dhrubo20.github.io",
+        site: { label: "Live demo", url: "https://dhrubo20.github.io/" },
+      },
+    ],
+  },
+  {
+    name: "Mobile and desktop",
+    projects: [
+      {
+        title: "Pokédex for Flutter",
+        description:
+          "Browse Pokémon from PokéAPI or identify one with the camera through Gemini. Includes evolution chains, cries, dark mode and a 24-hour offline cache.",
+        tech: ["Flutter", "Dart", "Gemini API"],
+        github: "https://github.com/Blaze414/pokedex",
+        site: { label: "Website", url: "https://pokedex-flutter-eight.vercel.app/" },
+      },
+      {
+        title: "Pokédex for iOS",
+        description:
+          "SwiftUI version with Gemini image recognition, a custom PokéAPI parser and local caching for offline use.",
+        tech: ["Swift", "SwiftUI", "Gemini API"],
+        github: "https://github.com/Blaze414/Pokedex-Swift",
+      },
+      {
+        title: "Smart Walking Navigator",
+        description:
+          "Walking navigation on OpenStreetMap with live location, address search through Nominatim, route drawing and light and dark maps.",
+        tech: ["Flutter", "Dart", "OpenStreetMap"],
+        github: "https://github.com/Blaze414/flutter_map_ai",
+      },
+      {
+        title: "Android Studio Cache Cleaner",
+        description:
+          "Native macOS app that finds and clears Android Studio, Gradle and Flutter caches, globally or per project.",
+        tech: ["Swift", "SwiftUI", "macOS"],
+        github: "https://github.com/Blaze414/AndroidStudioCacheCleaner-mac",
+        site: { label: "Website", url: "https://android-studio-cache-cleaner-mac.vercel.app/" },
+      },
+      {
+        title: "YouTube Music Ultra Downloader",
+        description:
+          "Fork of a command-line downloader, extended with a PyQt6 interface, more audio formats, embedded cover art, parallel downloads and resume support.",
+        tech: ["Python", "PyQt6", "yt-dlp", "SQLite"],
+        github: "https://github.com/Blaze414/youtube-music-ultra-downloader",
+        site: { label: "Website", url: "https://youtube-music-ultra-downloader-webs.vercel.app/" },
+      },
+      {
+        title: "Restaurant Order App",
+        description:
+          "Java desktop app that connects front-of-house staff with the kitchen, covering orders, reservations, payments and invoices.",
+        tech: ["Java", "Swing"],
+        github: "https://github.com/Blaze414/Java-Based-Restaurant-Order-App",
+      },
+    ],
+  },
+];

@@ -38,7 +38,7 @@ export function Magnetic({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rect = el.getBoundingClientRect();
     const refreshRect = () => {

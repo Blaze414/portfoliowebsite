@@ -16,14 +16,11 @@ const NotFound = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <p className="font-mono text-xs text-primary tracking-widest mb-4">
-          DOC/404 — DRIVER NOT FOUND
-        </p>
         <h1 className="font-display text-8xl md:text-9xl font-extrabold tracking-tight text-foreground leading-none">
           404
         </h1>
         <p className="text-muted-foreground leading-relaxed mt-6 mb-2 max-w-sm mx-auto">
-          Requested route doesn't compile:
+          There is no page at this address:
         </p>
         <code className="font-mono text-sm text-primary block mb-10">
           {location.pathname}
@@ -33,7 +30,7 @@ const NotFound = () => {
           className="inline-block px-6 py-3 bg-foreground text-background font-medium text-sm hover:bg-primary hover:text-primary-foreground active:scale-[0.96] transition-[background-color,color,scale] duration-200"
           style={{ borderRadius: "2px" }}
         >
-          Return to Root
+          Back to home
         </a>
       </motion.div>
     </div>

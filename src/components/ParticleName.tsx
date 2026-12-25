@@ -1,10 +1,9 @@
 import { useEffect, useRef } from "react";
 
-const LINES = ["AL ZADID", "YUSUF"];
 
 /**
- * Signature hero moment: the name assembles from scattered particles into
- * type, then drifts and repels from the cursor. Real "Al Zadid Yusuf" text
+ * Signature hero moment: the name is drawn as a grid of particles that
+ * scatter away from the cursor and settle back. Real "Al Zadid Yusuf" text
  * stays in the DOM (sr-only) for accessibility/SEO; the canvas is decorative.
  */
 const ParticleName = () => {
@@ -25,11 +24,8 @@ const ParticleName = () => {
     let w = 0;
     let h = 0;
     let dpr = 1;
+    let step = 4;
     const mouse = { x: -9999, y: -9999 };
-
-    // Reused across calls so a re-assemble (font swap-in, resize) doesn't
-    // reset particles already resting at their targets back to scatter.
-    const prevTargets = new Map<number, { x: number; y: number }>();
 
     const buildTargets = () => {
       w = wrap.clientWidth;
@@ -47,15 +43,19 @@ const ParticleName = () => {
       const octx = off.getContext("2d");
       if (!octx) return;
 
-      const fontSize = Math.min(h * 0.42, w * 0.155);
+      const lines = w >= 768 ? ["AL ZADID YUSUF"] : ["AL ZADID", "YUSUF"];
+      const font = (px: number) => `800 ${px}px "Big Shoulders Display", sans-serif`;
       octx.fillStyle = "#000";
-      octx.font = `800 ${fontSize}px "Big Shoulders Display", sans-serif`;
+      octx.font = font(100);
+      const widest = Math.max(...lines.map((line) => octx.measureText(line).width));
+      const fontSize = Math.min((100 * (w - 4)) / widest, h / (lines.length * 0.9));
+      octx.font = font(fontSize);
       octx.textBaseline = "middle";
       const lineHeight = fontSize * 0.9;
-      const startY = h / 2 - (lineHeight * (LINES.length - 1)) / 2;
-      LINES.forEach((line, i) => octx.fillText(line, 2, startY + i * lineHeight));
+      const startY = h / 2 - (lineHeight * (lines.length - 1)) / 2;
+      lines.forEach((line, i) => octx.fillText(line, 2, startY + i * lineHeight));
 
-      const step = w > 640 ? 4 : 3;
+      step = w > 640 ? 4 : 3;
       const data = octx.getImageData(0, 0, w, h).data;
       const targets: { x: number; y: number }[] = [];
       for (let y = 0; y < h; y += step) {
@@ -65,27 +65,9 @@ const ParticleName = () => {
       }
       if (targets.length === 0) return; // glyph metrics not ready yet — keep existing particles, retry later
 
-      // Particles start close to their target (small jitter), not scattered
-      // off-canvas: requestAnimationFrame is paused for backgrounded/inactive
-      // tabs in every real browser, so the very first synchronous frame here
-      // must already read as the name — the rAF loop (when it runs) only
-      // adds a subtle settle-in and the idle cursor-repel drift on top.
-      particles = targets.map((t, i) => {
-        const prior = prevTargets.get(i);
-        if (prior) return { x: prior.x, y: prior.y, tx: t.x, ty: t.y, vx: 0, vy: 0, accent: i % 17 === 0 };
-        const jitter = reduceMotion ? 0 : 18;
-        return {
-          x: t.x + (Math.random() - 0.5) * jitter,
-          y: t.y + (Math.random() - 0.5) * jitter,
-          tx: t.x,
-          ty: t.y,
-          vx: 0,
-          vy: 0,
-          accent: i % 17 === 0,
-        };
-      });
-      prevTargets.clear();
-      particles.forEach((p, i) => prevTargets.set(i, { x: p.x, y: p.y }));
+      // Start on target, never scattered: requestAnimationFrame is paused in
+      // background tabs, so the first synchronous frame must already be legible.
+      particles = targets.map((t, i) => ({ x: t.x, y: t.y, tx: t.x, ty: t.y, vx: 0, vy: 0, accent: i % 17 === 0 }));
 
       // Draw immediately: in reduced-motion mode nothing else ever repaints,
       // and even with the rAF loop running, a resize/self-heal rebuild
@@ -98,7 +80,7 @@ const ParticleName = () => {
       ctx.clearRect(0, 0, w, h);
       const dark = document.documentElement.classList.contains("dark");
       const fg = dark ? "rgba(230,238,242,0.92)" : "rgba(17,26,38,0.9)";
-      const accent = "rgba(255,90,20,0.95)";
+      const accent = dark ? "rgb(255,90,20)" : "rgb(194,52,0)";
 
       for (const p of particles) {
         const dx = p.tx - p.x;
@@ -122,7 +104,7 @@ const ParticleName = () => {
         p.y += p.vy;
 
         ctx.fillStyle = p.accent ? accent : fg;
-        ctx.fillRect(p.x, p.y, 1.6, 1.6);
+        ctx.fillRect(p.x, p.y, step * 0.75, step * 0.75);
       }
     };
 
@@ -151,7 +133,6 @@ const ParticleName = () => {
       mouse.y = -9999;
     };
 
-    let ro: ResizeObserver | undefined;
     const healTimers: ReturnType<typeof setTimeout>[] = [];
 
     // Build immediately with whatever font is available — never block first
@@ -165,16 +146,22 @@ const ParticleName = () => {
       window.addEventListener("scroll", refreshRect, { passive: true, capture: true });
     }
 
-    ro = new ResizeObserver(() => {
+    const ro = new ResizeObserver(() => {
       buildTargets();
       refreshRect();
     });
     ro.observe(wrap);
 
+    // The ink colour depends on the theme, and nothing else repaints in
+    // reduced-motion mode.
+    const themeObserver = new MutationObserver(draw);
+    themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
+
     // Self-heal: once the display font actually finishes loading, rebuild
     // so glyph shapes are correct — and retry a couple more times shortly
     // after in case the very first rebuild still raced stale metrics.
-    document.fonts.ready
+    document.fonts
+      .load('800 100px "Big Shoulders Display"')
       .then(() => {
         if (!cancelled) buildTargets();
       })
@@ -192,7 +179,8 @@ const ParticleName = () => {
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
-      ro?.disconnect();
+      ro.disconnect();
+      themeObserver.disconnect();
       healTimers.forEach(clearTimeout);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);
@@ -203,7 +191,7 @@ const ParticleName = () => {
   return (
     <div
       ref={wrapRef}
-      className="relative w-full h-[150px] sm:h-[220px] md:h-[290px] lg:h-[330px] -ml-0.5 mb-4"
+      className="relative w-full h-[52vw] md:h-[19vw] md:max-h-[250px] mb-6"
     >
       <h1 className="sr-only">Al Zadid Yusuf</h1>
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full" />
