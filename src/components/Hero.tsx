@@ -1,4 +1,5 @@
 import ParticleName from "./ParticleName";
+import ResumePreview from "./ResumePreview";
 import { Magnetic } from "./ui/magnetic";
 
 const Hero = () => (
@@ -31,12 +32,11 @@ const Hero = () => (
             Get in touch
           </a>
         </Magnetic>
-        <a
-          href="/Al-Zadid-Yusuf-Resume.pdf"
+        <ResumePreview
           className="inline-block py-3 font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200"
         >
           Résumé (PDF)
-        </a>
+        </ResumePreview>
       </div>
     </div>
   </section>

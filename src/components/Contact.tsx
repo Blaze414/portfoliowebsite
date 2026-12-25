@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, MapPin, Github, Linkedin, FileText } from "lucide-react";
+import ResumePreview from "./ResumePreview";
 
 const Contact = () => (
   <section id="contact" className="py-16 md:py-28 px-6">
@@ -51,13 +52,12 @@ const Contact = () => (
           <Linkedin className="w-4 h-4" />
           LinkedIn
         </a>
-        <a
-          href="/Al-Zadid-Yusuf-Resume.pdf"
+        <ResumePreview
           className="flex items-center gap-2 px-6 py-3 border border-border text-foreground font-medium rounded-sm hover:border-primary hover:text-primary transition-colors duration-200"
         >
           <FileText className="w-4 h-4" />
           Résumé
-        </a>
+        </ResumePreview>
       </motion.div>
 
       <motion.div

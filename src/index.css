@@ -189,3 +189,29 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Résumé preview: keep the scroll bar visible, since macOS hides it until you scroll. */
+.pdf-wrapper::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.pdf-wrapper::-webkit-scrollbar-track,
+.pdf-wrapper::-webkit-scrollbar-corner {
+  background: hsl(var(--secondary));
+}
+
+.pdf-wrapper::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border: 3px solid hsl(var(--secondary));
+}
+
+.pdf-wrapper::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .pdf-wrapper {
+    scrollbar-color: hsl(var(--muted-foreground)) hsl(var(--secondary));
+  }
+}
