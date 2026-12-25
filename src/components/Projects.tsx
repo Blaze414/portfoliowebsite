@@ -24,12 +24,14 @@ const ProjectLinks = ({ project }: { project: Project }) => (
   </div>
 );
 
-const FeaturedCard = ({ project, lead }: { project: FeaturedProject; lead: boolean }) => (
+const groupId = (name: string) => name.toLowerCase().replace(/ /g, "-");
+
+const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; index: number; lead: boolean }) => (
   <motion.article
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-50px" }}
-    transition={{ duration: 0.5 }}
+    transition={{ duration: 0.5, delay: lead ? 0 : (index - 1) * 0.08 }}
     className={`group spec-card transition-colors duration-200 hover:border-primary/60 ${
       lead ? "md:col-span-3" : ""
     }`}
@@ -77,15 +79,23 @@ const Projects = () => (
     <div className="max-w-6xl mx-auto">
       <SectionHeading>Things I've built</SectionHeading>
 
+      <nav aria-label="Project groups" className="-mt-6 mb-8 flex flex-wrap gap-x-6">
+        {projectGroups.map((group) => (
+          <a key={group.name} href={`#${groupId(group.name)}`} className={linkClass}>
+            {group.name}
+          </a>
+        ))}
+      </nav>
+
       <div className="grid md:grid-cols-3 gap-4">
         {featuredProjects.map((project, i) => (
-          <FeaturedCard key={project.title} project={project} lead={i === 0} />
+          <FeaturedCard key={project.title} project={project} index={i} lead={i === 0} />
         ))}
       </div>
 
       {projectGroups.map((group) => (
         <div key={group.name} className="mt-16">
-          <h3 className="font-display text-3xl font-bold tracking-tight mb-4">{group.name}</h3>
+          <h3 id={groupId(group.name)} className="scroll-mt-24 font-display text-3xl font-bold tracking-tight mb-4">{group.name}</h3>
           <ul className="border-b border-border">
             {group.projects.map((project) => (
               <ProjectRow key={project.title} project={project} />

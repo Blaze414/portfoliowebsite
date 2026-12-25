@@ -75,7 +75,9 @@ const ParticleName = () => {
       draw();
     };
 
+    /** Paints one frame and returns whether anything is still moving. */
     const draw = () => {
+      let moving = false;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       const dark = document.documentElement.classList.contains("dark");
@@ -102,15 +104,20 @@ const ParticleName = () => {
         p.vy *= 0.82;
         p.x += p.vx;
         p.y += p.vy;
+        if (Math.abs(p.vx) + Math.abs(p.vy) > 0.005) moving = true;
 
         ctx.fillStyle = p.accent ? accent : fg;
         ctx.fillRect(p.x, p.y, step * 0.75, step * 0.75);
       }
+      return moving;
     };
 
+    // Sleeps once everything has settled; the pointer wakes it again.
     const loop = () => {
-      draw();
-      raf = requestAnimationFrame(loop);
+      raf = draw() ? requestAnimationFrame(loop) : 0;
+    };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
     };
 
     // Cached instead of read fresh on every pointermove — this listener is
@@ -127,22 +134,21 @@ const ParticleName = () => {
     const onMove = (e: PointerEvent) => {
       mouse.x = e.clientX - wrapRect.left;
       mouse.y = e.clientY - wrapRect.top;
+      if (mouse.y > -60 && mouse.y < h + 60) wake();
     };
     const onLeave = () => {
       mouse.x = -9999;
       mouse.y = -9999;
+      wake();
     };
-
-    const healTimers: ReturnType<typeof setTimeout>[] = [];
 
     // Build immediately with whatever font is available — never block first
     // paint on a font-load promise (slow/flaky networks can stall it for
     // seconds, or resolve with glyph metrics that aren't ready yet).
     buildTargets(); // draws itself once targets resolve
     if (!reduceMotion) {
-      raf = requestAnimationFrame(loop);
       window.addEventListener("pointermove", onMove, { passive: true });
-      window.addEventListener("pointerleave", onLeave, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
       window.addEventListener("scroll", refreshRect, { passive: true, capture: true });
     }
 
@@ -154,36 +160,38 @@ const ParticleName = () => {
 
     // The ink colour depends on the theme, and nothing else repaints in
     // reduced-motion mode.
-    const themeObserver = new MutationObserver(draw);
+    const themeObserver = new MutationObserver(() => void draw());
     themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
 
-    // Self-heal: once the display font actually finishes loading, rebuild
-    // so glyph shapes are correct — and retry a couple more times shortly
-    // after in case the very first rebuild still raced stale metrics.
+    // Rebuild with the right glyphs once the display font has loaded, then
+    // scatter and assemble once. The scatter happens inside a frame callback,
+    // so a tab that isn't painting keeps the finished name.
     document.fonts
       .load('800 100px "Big Shoulders Display"')
       .then(() => {
-        if (!cancelled) buildTargets();
+        if (cancelled) return;
+        buildTargets();
+        if (reduceMotion) return;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          for (const p of particles) {
+            p.x += (Math.random() - 0.5) * 160;
+            p.y += (Math.random() - 0.5) * 160;
+          }
+          loop();
+        });
       })
       .catch(() => {
         /* font API unsupported — the immediate build above already covers it */
       });
-    [200, 800].forEach((delay) => {
-      healTimers.push(
-        setTimeout(() => {
-          if (!cancelled) buildTargets();
-        }, delay)
-      );
-    });
 
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
       themeObserver.disconnect();
-      healTimers.forEach(clearTimeout);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerleave", onLeave);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", refreshRect, true);
     };
   }, []);
