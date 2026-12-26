@@ -10,30 +10,29 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+    <main className="min-h-screen flex flex-col items-center justify-center page-gutter text-center">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <h1 className="font-display text-8xl md:text-9xl font-extrabold tracking-tight text-foreground leading-none">
+        <h1 className="type-page">
           404
         </h1>
         <p className="text-muted-foreground leading-relaxed mt-6 mb-2 max-w-sm mx-auto">
           There is no page at this address:
         </p>
-        <code className="font-mono text-sm text-primary block mb-10">
+        <code className="font-mono text-sm text-primary block mb-10 break-all">
           {location.pathname}
         </code>
         <a
           href="/"
-          className="inline-block px-6 py-3 bg-foreground text-background font-medium text-sm hover:bg-primary hover:text-primary-foreground active:scale-[0.96] transition-[background-color,color,scale] duration-200"
-          style={{ borderRadius: "2px" }}
+          className="btn-solid"
         >
           Back to home
         </a>
       </motion.div>
-    </div>
+    </main>
   );
 };
 

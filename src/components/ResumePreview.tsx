@@ -14,9 +14,6 @@ const failed = <Message>The preview could not load. Use Download or Open file in
 
 const ResumeViewer = lazy(() => import("./ResumeViewer").catch(() => ({ default: () => failed })));
 
-const action =
-  "inline-flex items-center gap-2 px-3 py-2.5 border border-border rounded-sm text-sm font-medium hover:border-primary hover:text-primary transition-colors duration-200";
-
 /** A normal link to the PDF that opens a preview on a plain click, so new-tab clicks still work. */
 const ResumePreview = ({ className, children }: { className: string; children: ReactNode }) => {
   const [open, setOpen] = useState(false);
@@ -47,16 +44,16 @@ const ResumePreview = ({ className, children }: { className: string; children: R
             event.preventDefault();
             link.current?.focus({ preventScroll: true });
           }}
-          className="flex h-[100dvh] max-w-4xl flex-col gap-0 p-0 sm:h-[92dvh] sm:rounded-sm [&>button]:right-2 [&>button]:top-3 [&>button]:p-3"
+          className="flex h-[100dvh] max-w-4xl flex-col gap-0 p-0 sm:h-[92dvh] sm:rounded-sm [&>button]:right-2 [&>button]:top-3 [&>button]:grid [&>button]:h-11 [&>button]:w-11 [&>button]:place-items-center"
         >
-          <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-border py-3 pl-4 pr-14 sm:pl-6">
+          <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-border py-3 pl-4 pr-16 sm:pl-6">
             <DialogTitle className="mr-auto font-display text-2xl font-bold">Résumé</DialogTitle>
             <DialogDescription className="sr-only">Preview of Al Zadid Yusuf's résumé</DialogDescription>
-            <a href={RESUME} download className={action}>
+            <a href={RESUME} download className="btn-line-sm">
               <Download className="w-4 h-4" aria-hidden="true" />
               Download
             </a>
-            <a href={RESUME} target="_blank" rel="noopener noreferrer" className={action}>
+            <a href={RESUME} target="_blank" rel="noopener noreferrer" className="btn-line-sm">
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
               Open file
             </a>

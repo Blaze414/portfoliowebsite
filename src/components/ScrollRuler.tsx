@@ -4,8 +4,8 @@ import { motion, useScroll, useSpring } from "framer-motion";
  * A vertical dimension-line running the height of the viewport, filling as
  * you scroll — the site-wide extension of the hero's coordinate-tick ruler,
  * not a new motif. Functional, not decorative: click anywhere on the track
- * to jump to that scroll position. Hidden on small screens where it would
- * just eat thumb space against page edges.
+ * to jump to that scroll position. Hidden until the margins are wide enough
+ * to hold it clear of the content.
  */
 const ScrollRuler = () => {
   const { scrollYProgress } = useScroll();
@@ -20,7 +20,7 @@ const ScrollRuler = () => {
 
   return (
     <div
-      className="hidden lg:block fixed right-4 top-0 h-screen w-4 z-40 cursor-pointer group"
+      className="hidden xl:block fixed right-4 top-0 h-screen w-4 z-40 cursor-pointer group"
       onClick={onTrackClick}
       aria-hidden="true"
     >

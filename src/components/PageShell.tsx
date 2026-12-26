@@ -13,8 +13,8 @@ const PageShell = ({ children }: { children: ReactNode }) => (
     <main id="main" tabIndex={-1} className="outline-none">
       {children}
     </main>
-    <footer className="px-6 pb-8">
-      <p className="max-w-6xl mx-auto pt-8 border-t border-border text-sm text-muted-foreground">
+    <footer className="page-gutter pb-8">
+      <p className="page-column pt-8 border-t border-border text-sm text-muted-foreground">
         © 2026 Al Zadid Yusuf
       </p>
     </footer>

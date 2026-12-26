@@ -8,7 +8,7 @@ const SectionHeading = ({ children }: { children: string }) => (
     transition={{ duration: 0.5 }}
     className="mb-12"
   >
-    <h2 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight">{children}</h2>
+    <h2 className="type-section">{children}</h2>
     <motion.div
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}

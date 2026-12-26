@@ -5,6 +5,8 @@ export default {
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
+    // Rem, so visitors with large browser text get the narrow layout before it runs out of room.
+    screens: { sm: "40rem", md: "48rem", lg: "64rem", xl: "80rem", "2xl": "96rem" },
     container: {
       center: true,
       padding: "2rem",
@@ -70,8 +72,11 @@ export default {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "var(--radius)",
+        sm: "var(--radius)",
+      },
+      maxWidth: {
+        measure: "60ch",
       },
       letterSpacing: {
         tighter: "-0.04em",

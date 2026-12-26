@@ -14,31 +14,62 @@ colors:
   light-primary: "#c23400"
   light-on-primary: "#faf9f4"
   light-background: "#f7f4ed"
+  light-surface: "#faf8f5"
+  light-outline: "#b9c1cb"
   light-on-background: "#0f1b29"
   light-on-surface-variant: "#55606d"
 typography:
-  display:
+  page:
+    fontFamily: Big Shoulders Display
+    fontSize: 72px
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: -0.025em
+  section:
     fontFamily: Big Shoulders Display
     fontSize: 60px
     fontWeight: 800
     lineHeight: 1
     letterSpacing: -0.025em
-  heading:
+  statement:
+    fontFamily: Big Shoulders Display
+    fontSize: 48px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: -0.025em
+  group:
     fontFamily: Big Shoulders Display
     fontSize: 30px
     fontWeight: 700
     lineHeight: 1.2
+    letterSpacing: -0.025em
+  subgroup:
+    fontFamily: Big Shoulders Display
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 1.333
     letterSpacing: -0.025em
   title:
     fontFamily: Archivo
     fontSize: 20px
     fontWeight: 600
     lineHeight: 1.4
+    letterSpacing: -0.025em
+  lead:
+    fontFamily: Archivo
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.625
   body:
     fontFamily: Archivo
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.625
+  label:
+    fontFamily: Archivo
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.43
   tech:
     fontFamily: JetBrains Mono
     fontSize: 13px
@@ -47,25 +78,64 @@ typography:
 rounded:
   sm: 2px
 spacing:
+  "0.5": 2px
+  "1": 4px
+  "1.5": 6px
+  "2": 8px
+  "3": 12px
+  "4": 16px
+  "5": 20px
+  "6": 24px
+  "8": 32px
+  "10": 40px
+  "12": 48px
+  "16": 64px
+  "24": 96px
   grid: 32px
   gutter: 24px
-  section: 112px
+  section-compact: 64px
+  section: 96px
+  column: 1152px
+  control: 44px
+motion:
+  state-change:
+    duration: 200ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.4, 0, 0.2, 1)
+  enter:
+    duration: 500ms
+    delay: 0ms
+    timingFunction: ease-out
+  rule-draw:
+    duration: 700ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.16, 1, 0.3, 1)
 components:
   button-primary:
     backgroundColor: "{colors.on-background}"
     textColor: "{colors.background}"
     rounded: "{rounded.sm}"
-    padding: 12px
+    padding: 12px 24px
   button-primary-hover:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
+  button-small:
+    textColor: "{colors.on-background}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    height: "{spacing.control}"
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
     rounded: "{rounded.sm}"
+    padding: "{spacing.6}"
   card-text:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface-variant}"
+  light-card:
+    backgroundColor: "{colors.light-surface}"
+    textColor: "{colors.light-on-background}"
+    rounded: "{rounded.sm}"
   light-button-primary-hover:
     backgroundColor: "{colors.light-primary}"
     textColor: "{colors.light-on-primary}"
@@ -78,34 +148,100 @@ components:
 
 ## Overview
 
-The site reads like an engineering drawing: a graph-paper ground, hairline rules, sharp corners and one signal-orange accent. Dark blueprint navy is the default and warm paper is the light theme. The live values are the CSS variables in `src/index.css`.
+The site reads like an engineering drawing: a graph-paper ground, hairline rules, sharp corners and one signal-orange accent. Dark blueprint navy is the default and warm paper is the light theme.
+
+Visitors are recruiters and engineers who arrive from a link and skim, often on a phone. So the rules favour fast scanning, one reading column and few choices.
+
+The live values are in `src/index.css` and `tailwind.config.ts`. This file mirrors them, and `src/test/design.test.ts` fails if the two disagree or if a page uses a value outside the system. Change both together.
+
+### Where the rules come from
+
+| Source | Used here | Left out |
+| --- | --- | --- |
+| [Fluent 2](https://fluent2.microsoft.design/layout) | 4px base unit, 44px touch targets, reflow as the window grows | Its breakpoints, because Tailwind's are already in place |
+| [Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) | 64px and 96px layout steps, one step down on small screens | The component library, made for dense enterprise tools |
+| [Atlassian](https://atlassian.design/foundations/spacing) | Small, medium and large spacing roles, optical corrections | The 80px ceiling, too tight between sections of a single long page |
+| [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/layout) | Most important content first, alignment, grouping, larger text sizes | Platform materials and native bars |
+| [Material 3](https://m3.material.io/foundations/layout/breakpoints/overview) | One pane on medium windows, comfortable line length | Multi-pane app layouts, because there is no app here |
+| [Ant Design](https://ant.design/docs/spec/layout/) | Even numbers and a fixed gutter | The 24-column grid, meant for dashboards |
 
 ## Colors
 
 Orange carries links on hover, the location in the hero, focus rings and the scroll ruler. The light theme uses a deeper orange because the bright one fails AA contrast on paper.
 
+Use the theme names (`text-muted-foreground`, `border-border`), never a hex value in a component. Body text is the muted colour and headings are the full foreground colour, so weight and colour both show rank.
+
 ## Typography
 
 Big Shoulders Display is for the name, section headings and group headings. Archivo is for everything people read. JetBrains Mono appears only on technology lists.
 
+| Role | Class | Below 768px | From 768px |
+| --- | --- | --- | --- |
+| Page title | `type-page` | 48px | 72px |
+| Section heading | `type-section` | 48px | 60px |
+| Hero statement | `type-statement` | 36px | 48px |
+| Group heading | `type-group` | 30px | 30px |
+| Subgroup heading | `type-subgroup` | 24px | 24px |
+| Card title | `text-xl font-semibold` | 20px | 20px, 24px on the lead card |
+| Lead text | `text-lg` | 18px | 18px, 20px in the hero |
+| Body | none | 16px | 16px |
+| Label and link | `text-sm` | 14px | 14px |
+| Technology list | `type-tech` | 13px | 13px |
+
+Running text stops at `max-w-measure` (60ch). Nothing is smaller than 13px. Sizes are in rem so they follow the visitor's text size setting.
+
 ## Layout
 
-Content sits in a 1152px column. Featured projects are one wide card followed by three. Every other project is a row in a grouped list, so the page stays quick to scan.
+**Grid.** One centred column, 1152px at most, with a 24px gutter at every width. The gutter only shrinks on a phone with very large text. Wrap each section in `page-section` and its content in `page-column`. Anything outside a section, such as the header, uses `page-gutter`. The graph paper behind it repeats every 32px, and section padding is two squares on phones and three from 768px.
+
+**Spacing.** Use only the steps in the token list, all from Tailwind's scale.
+
+- 2 to 8px: inside a component, such as an icon and its label.
+- 12 to 24px: between items in a group, and padding in cards and buttons.
+- 32 to 48px: between groups, and below a section heading.
+- 64 and 96px: between groups of projects, and around sections.
+
+Space inside a group is always smaller than the space around it. A negative margin is allowed only to line up something optically, such as an icon button with the edge of the column.
+
+**Alignment.** Everything starts at the left edge of the column. Only the contact section and the 404 page are centred, because each asks for a single action. In lists, titles, text and links keep their own column edges from row to row.
+
+**White space.** Rows of projects are dense and the space around sections is generous. Separate with space first, then a hairline. Use a card only for something with an image or a whole-surface link.
+
+**Responsive.** Breakpoints are in rem, so large browser text also moves a visitor to the narrower layout.
+
+| Width | Layout |
+| --- | --- |
+| Below 640px | One column, menu button, full-width contact buttons |
+| 640px | Credentials in two columns |
+| 768px | Full navigation. Featured cards are full width with the image beside the text. Project rows are title and text, with links under the text |
+| 1024px | Lead card above three cards. Project rows gain a links column. Credentials in three columns, skills in five |
+| 1280px | The scroll ruler appears, once the margin can hold it |
+
+Nothing is removed on small screens except the scroll ruler. The page never scrolls sideways from 320px up.
 
 ## Shapes
 
-Corners are 2px. Borders are one hairline. The crosshair mark appears on a featured card on hover.
+Corners are 2px everywhere, through `rounded-sm`. Borders are one hairline. The crosshair mark appears on a featured card on hover.
+
+## Motion & Micro-interaction
+
+The name assembles once on load, then sleeps until the cursor returns. Heading rules draw in from the left and featured cards fade in one after another. Colour changes take 200ms. Everything respects `prefers-reduced-motion`.
 
 ## Components
 
+- **Buttons:** `btn-solid` for the one main action in a group, `btn-line` for the others, `btn-line-sm` in toolbars. All have a border, so they share a height.
+- **Text links:** `text-link` for links that stand alone. It is 44px high, with side padding that widens the target without moving the text.
+- **Cards:** `spec-card`, with 24px padding, or 32px on the lead card from 1024px.
 - **Hero name:** drawn on a canvas as a particle grid that moves away from the cursor. The first frame must be legible without `requestAnimationFrame`, because browsers pause it in background tabs. The real `h1` stays in the DOM.
 - **Project links:** say "Case study", "Source", "Live demo" or "Website". A marketing page is never called a demo.
 - **Navigation:** the header marks the current section with a sliding orange underline. Links above the projects jump to each group.
-- **Motion:** the name assembles once on load, then sleeps until the cursor returns. Heading rules draw in from the left and featured cards fade in one after another. Everything respects `prefers-reduced-motion`.
+- **Résumé preview:** the PDF viewer's own toolbar keeps its 26 to 30px buttons, because seven larger ones do not fit on a phone. Download and Open file above it are full size.
 
 ## Do's and Don'ts
 
 - Do use real screenshots with alt text, width and height.
 - Do keep body copy at 16px and labels at 13px or larger.
+- Do check a changed page at 320, 390, 600, 768, 1024, 1440 and 1920px, in both themes and with large browser text.
+- Don't write one-off sizes such as `text-[13px]`, `rounded-[4px]` or `py-7`. Add a token here first if one is missing.
 - Don't add section numbers, document codes or other decorative labels.
 - Don't describe projects as production systems. See `PRODUCT.md`.

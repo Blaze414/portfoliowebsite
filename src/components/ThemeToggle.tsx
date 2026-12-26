@@ -9,7 +9,7 @@ const ThemeToggle = () => {
     <motion.button
       whileTap={{ scale: 0.9 }}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="grid place-items-center w-11 h-11 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-200"
+      className="grid place-items-center w-11 h-11 md:-mr-3 rounded-sm text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-200"
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
     >
       <Sun className="w-4 h-4 hidden dark:block" />

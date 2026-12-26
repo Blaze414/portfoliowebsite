@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 
 const About = () => (
-  <section id="about" className="py-16 md:py-28 px-6">
-    <div className="max-w-6xl mx-auto">
+  <section id="about" className="page-section">
+    <div className="page-column">
       <SectionHeading>Background</SectionHeading>
 
       <div className="grid md:grid-cols-2 gap-12 md:gap-16">
@@ -12,7 +12,7 @@ const About = () => (
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="space-y-5"
+          className="space-y-4"
         >
           <p className="text-muted-foreground leading-relaxed">
             I'm a software engineer with a Bachelor of
@@ -45,7 +45,7 @@ const About = () => (
           className="space-y-8"
         >
           <div>
-            <h3 className="font-display text-2xl font-bold tracking-tight mb-4">Experience</h3>
+            <h3 className="type-subgroup mb-4">Experience</h3>
             <div className="space-y-4">
               <div className="border-l-2 border-border pl-4">
                 <p className="font-medium text-foreground">
@@ -84,7 +84,7 @@ const About = () => (
           </div>
 
           <div>
-            <h3 className="font-display text-2xl font-bold tracking-tight mb-4">Education</h3>
+            <h3 className="type-subgroup mb-4">Education</h3>
             <div className="space-y-4">
             <div className="border-l-2 border-border pl-4">
               <p className="font-medium text-foreground">

@@ -35,7 +35,7 @@ const CertCard = ({ cert }: { cert: Certification }) => {
     </>
   );
 
-  const cls = "group relative overflow-hidden flex items-start gap-3 p-4 spec-card hover:border-primary/60 transition-colors duration-200";
+  const cls = "group relative overflow-hidden h-full flex items-start gap-3 p-4 spec-card hover:border-primary/60 transition-colors duration-200";
 
   return cert.link ? (
     <a href={cert.link} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -47,18 +47,18 @@ const CertCard = ({ cert }: { cert: Certification }) => {
 };
 
 const Certifications = () => (
-  <section id="certifications" className="py-16 md:py-28 px-6">
-    <div className="max-w-6xl mx-auto">
+  <section id="certifications" className="page-section">
+    <div className="page-column">
       <SectionHeading>Credentials</SectionHeading>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {certifications.map((cert, i) => (
           <motion.div
             key={cert.name}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: i * 0.04 }}
+            transition={{ duration: 0.5, delay: i * 0.04 }}
           >
             <CertCard cert={cert} />
           </motion.div>

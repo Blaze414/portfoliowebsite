@@ -61,9 +61,9 @@ const Navbar = () => {
           : "bg-background/0 border-transparent"
       }`}
     >
-      <div className="px-6">
-      <div className="max-w-6xl mx-auto h-16 flex items-center justify-between">
-        <a href={homePrefix || "#"} className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+      <div className="page-gutter">
+      <div className="page-column h-16 flex items-center justify-between">
+        <a href={homePrefix || "#"} className="inline-flex items-center min-h-11 font-display text-2xl font-extrabold tracking-tight text-foreground">
           Al Zadid Yusuf
         </a>
 
@@ -74,14 +74,14 @@ const Navbar = () => {
               key={item.label}
               href={homePrefix + item.href}
               aria-current={active === item.href ? "location" : undefined}
-              className="relative py-3 text-sm font-medium text-muted-foreground aria-[current]:text-foreground hover:text-primary transition-colors duration-200"
+              className="relative -mx-2 px-2 py-3 text-sm font-medium text-muted-foreground aria-[current]:text-foreground hover:text-primary transition-colors duration-200"
             >
               {item.label}
               {active === item.href && (
                 <motion.span
                   layoutId="nav-active"
                   transition={{ type: "spring", stiffness: 400, damping: 35 }}
-                  className="absolute inset-x-0 bottom-1.5 h-0.5 bg-primary"
+                  className="absolute inset-x-2 bottom-1.5 h-0.5 bg-primary"
                 />
               )}
             </a>
@@ -91,7 +91,7 @@ const Navbar = () => {
               href="https://github.com/Blaze414"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-sm font-medium px-4 py-2 border border-border text-foreground hover:border-primary hover:text-primary active:scale-[0.96] transition-[border-color,color,scale] duration-200"
+              className="btn-line-sm"
             >
               GitHub
             </a>
@@ -105,7 +105,7 @@ const Navbar = () => {
           <button
             ref={menuButton}
             onClick={() => setMobileOpen((v) => !v)}
-            className="grid place-items-center w-11 h-11 -mr-3 text-muted-foreground hover:text-primary transition-colors"
+            className="grid place-items-center w-11 h-11 -mr-3 rounded-sm text-muted-foreground hover:text-primary transition-colors"
             aria-label="Menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -128,7 +128,7 @@ const Navbar = () => {
             id="mobile-menu"
             className="md:hidden overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl"
           >
-            <nav aria-label="Main" className="flex flex-col gap-1 px-6 py-4">
+            <nav aria-label="Main" className="flex flex-col gap-1 page-gutter py-4">
               {navItems.map((item) => (
                 <a
                   key={item.label}
@@ -144,7 +144,7 @@ const Navbar = () => {
                 href="https://github.com/Blaze414"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium px-4 py-3 mt-2 border border-border text-foreground hover:border-primary hover:text-primary transition-colors duration-200 text-center"
+                className="btn-line mt-2"
               >
                 GitHub
               </a>

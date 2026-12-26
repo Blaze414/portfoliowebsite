@@ -35,6 +35,12 @@
 
     --radius: 0.125rem;
 
+    /* Layout. DESIGN.md holds the same values, and src/test/design.test.ts compares them. */
+    --gutter: 1.5rem;
+    --section: 4rem;
+    --column: 72rem;
+    --control: 2.75rem;
+
     /* Extended: blueprint tracing + spec accents */
     --trace: 205 70% 40%;
     --grid-line: 213 20% 60%;
@@ -100,6 +106,19 @@
 }
 
 @layer base {
+  @media (min-width: 48rem) {
+    :root {
+      --section: 6rem;
+    }
+  }
+
+  /* A phone with text at 200%. */
+  @media (max-width: 16rem) {
+    :root {
+      --gutter: 0.75rem;
+    }
+  }
+
   * {
     @apply border-border;
   }
@@ -113,6 +132,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+    overflow-wrap: anywhere;
     background-image:
       linear-gradient(hsl(var(--grid-line) / 0.14) 1px, transparent 1px),
       linear-gradient(90deg, hsl(var(--grid-line) / 0.14) 1px, transparent 1px);
@@ -144,15 +164,79 @@
   }
 }
 
+@layer components {
+  .page-gutter {
+    padding-inline: var(--gutter);
+  }
+
+  .page-section {
+    padding: var(--section) var(--gutter);
+  }
+
+  .page-column {
+    @apply mx-auto w-full;
+    max-width: var(--column);
+  }
+
+  .type-page {
+    @apply font-display text-5xl md:text-7xl font-extrabold tracking-tight;
+  }
+
+  .type-section {
+    @apply font-display text-5xl md:text-6xl font-extrabold tracking-tight;
+  }
+
+  .type-statement {
+    @apply font-display text-4xl md:text-5xl font-bold leading-none tracking-tight;
+  }
+
+  .type-group {
+    @apply font-display text-3xl font-bold tracking-tight;
+  }
+
+  .type-subgroup {
+    @apply font-display text-2xl font-bold tracking-tight;
+  }
+
+  .type-tech {
+    @apply font-mono leading-relaxed text-muted-foreground;
+    font-size: 0.8125rem;
+  }
+
+  .btn-solid,
+  .btn-line,
+  .btn-line-sm {
+    @apply inline-flex items-center justify-center gap-2 border rounded-sm font-medium duration-200 active:scale-[0.96];
+    max-width: 100%;
+    min-height: var(--control);
+    transition-property: background-color, border-color, color, transform;
+  }
+
+  .btn-solid {
+    @apply px-6 py-3 border-foreground bg-foreground text-background hover:border-primary hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-line,
+  .btn-line-sm {
+    @apply border-border text-foreground hover:border-primary hover:text-primary;
+  }
+
+  .btn-line {
+    @apply px-6 py-3;
+  }
+
+  .btn-line-sm {
+    @apply px-4 py-2 text-sm;
+  }
+
+  .text-link {
+    /* The padding widens the touch target, and the margin keeps the text where it was. */
+    @apply -mx-2 px-2 inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200;
+    min-height: var(--control);
+  }
+}
+
 @layer utilities {
-  .font-mono {
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .font-display {
-    font-family: 'Big Shoulders Display', 'Archivo', system-ui, sans-serif;
-  }
-
   /* Crosshair registration mark, the page's one recurring signature glyph */
   .crosshair {
     position: relative;
@@ -181,8 +265,7 @@
   }
 
   .spec-card {
-    @apply relative border border-border bg-card;
-    border-radius: 2px;
+    @apply relative border border-border bg-card rounded-sm;
   }
 
   .tabular {
