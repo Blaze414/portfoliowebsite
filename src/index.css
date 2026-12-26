@@ -2,6 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Latin subsets from Google Fonts, SIL Open Font License. */
+@font-face {
+  font-family: 'Archivo';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/archivo.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('./assets/fonts/big-shoulders-display.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono.woff2') format('woff2');
+}
+
 @layer base {
   :root {
     /* Light — warm graph-paper cream, ink navy, signal orange */

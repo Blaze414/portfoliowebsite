@@ -1,8 +1,13 @@
 import bbtube from "@/assets/projects/bbtube.webp";
+import bbtubeSmall from "@/assets/projects/bbtube-720.webp";
 import hakios from "@/assets/projects/hakios.webp";
+import hakiosSmall from "@/assets/projects/hakios-720.webp";
 import hrOnboarding from "@/assets/projects/hr-onboarding.webp";
+import hrOnboardingSmall from "@/assets/projects/hr-onboarding-720.webp";
 import mameNx from "@/assets/projects/mame-nx.webp";
+import mameNxSmall from "@/assets/projects/mame-nx-720.webp";
 import ps5Themes from "@/assets/projects/ps5-themes.webp";
+import ps5ThemesSmall from "@/assets/projects/ps5-themes-720.webp";
 
 export interface Project {
   title: string;
@@ -12,7 +17,7 @@ export interface Project {
   /** A running demo or the project's own website. */
   site?: { label: "Live demo" | "Website"; url: string };
   /** Shown on the featured cards and at the top of a case study. */
-  image?: { src: string; alt: string; width: number; height: number };
+  image?: { src: string; srcSet: string; alt: string; width: number; height: number };
 }
 
 export interface FeaturedProject extends Project {
@@ -28,6 +33,7 @@ export const featuredProjects: FeaturedProject[] = [
     github: "https://github.com/Blaze414/ps5-theme",
     image: {
       src: ps5Themes,
+      srcSet: `${ps5ThemesSmall} 720w, ${ps5Themes} 1280w`,
       alt: "The Themes App on a PS5, with a row of themes to choose from and a QR code for editing on a phone",
       width: 1280,
       height: 720,
@@ -41,6 +47,7 @@ export const featuredProjects: FeaturedProject[] = [
     github: "https://github.com/Blaze414/HR-Onboarding",
     image: {
       src: hrOnboarding,
+      srcSet: `${hrOnboardingSmall} 720w, ${hrOnboarding} 1200w`,
       alt: "HR Onboarding desktop dashboard showing organisation progress, course completion and onboarding status with demo data",
       width: 1200,
       height: 750,
@@ -54,6 +61,7 @@ export const featuredProjects: FeaturedProject[] = [
     github: "https://github.com/Blaze414/mame-nx-reborn-MAME-2003-Plus",
     image: {
       src: mameNx,
+      srcSet: `${mameNxSmall} 720w, ${mameNx} 1280w`,
       alt: "MAME NX Reborn pause menu over Mortal Kombat, with options to resume, save or load a state, and change controls",
       width: 1280,
       height: 720,
@@ -67,6 +75,7 @@ export const featuredProjects: FeaturedProject[] = [
     github: "https://github.com/Blaze414/bbtube",
     image: {
       src: bbtube,
+      srcSet: `${bbtubeSmall} 720w, ${bbtube} 1178w`,
       alt: "Four bbtube screens from a BlackBerry Bold 9780: home, typing a search, a video page and conversion progress",
       width: 1178,
       height: 736,
@@ -85,6 +94,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
         tech: ["C", "ARM64", "XNU kernel", "Device drivers"],
         image: {
           src: hakios,
+          srcSet: `${hakiosSmall} 720w, ${hakios} 1280w`,
           alt: "The iOS 16.5 home screen captured on the Xiaomi 12 Pro, beside a photo of the HakiOS loader's start-up text on the phone",
           width: 1280,
           height: 800,

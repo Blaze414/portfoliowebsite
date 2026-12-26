@@ -49,6 +49,7 @@ const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; inde
       <Spotlight size={260} />
       <img
         {...project.image}
+        sizes={`(min-width: 1024px) ${lead ? "690px" : "370px"}, (min-width: 768px) 50vw, calc(100vw - 3rem)`}
         loading="lazy"
         decoding="async"
         className={`w-full aspect-[16/10] object-cover object-left-top border-b border-border md:h-full md:border-b-0 md:border-r ${
