@@ -218,6 +218,8 @@
 
   .page-section {
     padding: var(--section) var(--gutter);
+    /* A menu link leaves space between the fixed header and the heading, which phones lack. */
+    scroll-margin-top: calc(6rem - var(--section));
   }
 
   .page-column {
