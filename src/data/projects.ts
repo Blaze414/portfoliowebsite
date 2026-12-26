@@ -17,12 +17,15 @@ export interface Project {
   /** A running demo or the project's own website. */
   site?: { label: "Live demo" | "Website"; url: string };
   /** Shown on the featured cards and at the top of a case study. */
-  image?: { src: string; srcSet: string; alt: string; width: number; height: number };
+  image?: { src: string; srcSet: string; alt: string; width: number; height: number; style: { background: string } };
 }
 
 export interface FeaturedProject extends Project {
   image: NonNullable<Project["image"]>;
 }
+
+/** The screenshot shrunk to 16x10, shown blurred until the real one loads. Made with Pillow: resize((16, 10)), WebP quality 50. */
+const blurred = (webp: string) => ({ background: `url(data:image/webp;base64,${webp}) left top / cover` });
 
 export const featuredProjects: FeaturedProject[] = [
   {
@@ -37,6 +40,7 @@ export const featuredProjects: FeaturedProject[] = [
       alt: "The Themes App on a PS5, with a row of themes to choose from and a QR code for editing on a phone",
       width: 1280,
       height: 720,
+      style: blurred("UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAAsBMJZwAAuMj2QuQAAD++vhmnlpaFfX5HGIRsd+KvQfDJpIE/yqmCn/oF0Z6FAAA"),
     },
   },
   {
@@ -51,6 +55,7 @@ export const featuredProjects: FeaturedProject[] = [
       alt: "HR Onboarding desktop dashboard showing organisation progress, course completion and onboarding status with demo data",
       width: 1200,
       height: 750,
+      style: blurred("UklGRjQAAABXRUJQVlA4ICgAAABQAQCdASoQAAoAAsBMJZwABDOAAP72CrOvfNQKC7Sl+L1KOhbmQAAA"),
     },
   },
   {
@@ -65,6 +70,7 @@ export const featuredProjects: FeaturedProject[] = [
       alt: "MAME NX Reborn pause menu over Mortal Kombat, with options to resume, save or load a state, and change controls",
       width: 1280,
       height: 720,
+      style: blurred("UklGRkYAAABXRUJQVlA4IDoAAAAQAgCdASoQAAoAAsBMJZQC7AEO/n1cmlGgAP72+mUPYdfx6stbvgMB8NxPrCoYXOKukK3pQfwvugAA"),
     },
   },
   {
@@ -79,6 +85,7 @@ export const featuredProjects: FeaturedProject[] = [
       alt: "Four bbtube screens from a BlackBerry Bold 9780: home, typing a search, a video page and conversion progress",
       width: 1178,
       height: 736,
+      style: blurred("UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAoAAsBMJYwC7AEN8F+blYAA4n/8Ye2qQBqqKAt+/ZKVtO87++ye9/fXICxjsDR/sfv0U/HWPw+fRIy787d0Sv/5eoS5uW+18DlGdu+AAA=="),
     },
   },
 ];
@@ -98,6 +105,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
           alt: "The iOS 16.5 home screen captured on the Xiaomi 12 Pro, beside a photo of the HakiOS loader's start-up text on the phone",
           width: 1280,
           height: 800,
+          style: blurred("UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAoAAsBMJQBOgB6SB+I+R9AA/k+CuJv5NokegfXO1YqURTaui1oKP4tfcK3cnKNWUVJaeF8YUIdKkY1qDNi9/fAphAFbGNg6BrIXhU0HQAAA"),
         },
       },
       {

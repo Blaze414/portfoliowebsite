@@ -1,5 +1,6 @@
 import { IconDownload, IconExternalLink } from "@tabler/icons-react";
 import { lazy, Suspense, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 const RESUME = "/Al-Zadid-Yusuf-Resume.pdf";
@@ -12,7 +13,7 @@ const Message = ({ children }: { children: ReactNode }) => (
 
 const failed = <Message>The preview could not load. Use Download or Open file instead.</Message>;
 
-const ResumeViewer = lazy(() => import("./ResumeViewer").catch(() => ({ default: () => failed })));
+const ResumeViewer = lazy(() => import("./ResumeViewer"));
 
 /** A normal link to the PDF that opens a preview on a plain click, so new-tab clicks still work. */
 const ResumePreview = ({ className, children }: { className: string; children: ReactNode }) => {
@@ -59,9 +60,11 @@ const ResumePreview = ({ className, children }: { className: string; children: R
             </a>
           </header>
           <div className="min-h-0 flex-1" onClickCapture={openInNewTab}>
-            <Suspense fallback={<Message>Opening preview…</Message>}>
-              <ResumeViewer url={RESUME} fallback={failed} />
-            </Suspense>
+            <ErrorBoundary fallback={failed}>
+              <Suspense fallback={<Message>Opening preview…</Message>}>
+                <ResumeViewer url={RESUME} fallback={failed} />
+              </Suspense>
+            </ErrorBoundary>
           </div>
         </DialogContent>
       </Dialog>
