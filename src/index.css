@@ -277,6 +277,43 @@
   }
 }
 
+/* Résumé preview toolbar. The viewer adds its own styles later, so these selectors are more specific. */
+[role="dialog"] div.pdf-toolbar {
+  @apply flex-wrap gap-2 border-border bg-background px-4 py-2 shadow-none sm:px-6;
+}
+
+[role="dialog"] .pdf-toolbar .pdf-toolbar-group {
+  @apply h-auto gap-1 rounded-sm border-border bg-transparent p-0 text-muted-foreground;
+}
+
+/* Page buttons do nothing on a one-page résumé, so show them only when one of them works. */
+[role="dialog"] .pdf-toolbar .pdf-toolbar-group:not(:has(button:enabled)) {
+  @apply hidden;
+}
+
+[role="dialog"] .pdf-toolbar .pdf-icon-button,
+[role="dialog"] .pdf-toolbar .pdf-scale-button {
+  @apply rounded-sm border-0 bg-transparent text-foreground;
+  min-width: var(--control);
+  height: var(--control);
+}
+
+[role="dialog"] .pdf-toolbar .pdf-scale-button {
+  @apply w-12 text-sm font-medium;
+}
+
+[role="dialog"] .pdf-toolbar :is(.pdf-icon-button, .pdf-scale-button):hover:enabled {
+  @apply bg-secondary text-primary;
+}
+
+[role="dialog"] .pdf-toolbar .pdf-icon-button:disabled {
+  @apply text-muted-foreground opacity-50;
+}
+
+[role="dialog"] .pdf-toolbar :is(.pdf-page-meter, .pdf-page-meter strong, .pdf-rotation-meter) {
+  @apply text-sm text-foreground;
+}
+
 /* Résumé preview: keep the scroll bar visible, since macOS hides it until you scroll. */
 .pdf-wrapper::-webkit-scrollbar {
   width: 12px;
