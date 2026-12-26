@@ -15,7 +15,8 @@ const ScrollRuler = () => {
     const rect = e.currentTarget.getBoundingClientRect();
     const pct = (e.clientY - rect.top) / rect.height;
     const doc = document.documentElement;
-    window.scrollTo({ top: pct * (doc.scrollHeight - window.innerHeight), behavior: "smooth" });
+    // Smooth only if the visitor allows motion, which index.css decides.
+    window.scrollTo({ top: pct * (doc.scrollHeight - window.innerHeight) });
   };
 
   return (
@@ -24,7 +25,7 @@ const ScrollRuler = () => {
       onClick={onTrackClick}
       aria-hidden="true"
     >
-      <div className="absolute right-1.5 top-0 h-full w-px bg-border group-hover:bg-muted-foreground/40 transition-colors" />
+      <div className="absolute right-1.5 top-0 h-full w-px bg-border group-hover:bg-muted-foreground/40 transition-colors duration-200" />
       {[0, 25, 50, 75, 100].map((pct) => (
         <span
           key={pct}

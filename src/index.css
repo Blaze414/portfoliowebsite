@@ -141,6 +141,18 @@
     }
   }
 
+  /* For visitors who ask their device for more contrast. */
+  @media (prefers-contrast: more) {
+    :root {
+      --border: 213 20% 40%;
+      --muted-foreground: 213 30% 22%;
+    }
+    .dark {
+      --border: 205 20% 60%;
+      --muted-foreground: 200 20% 82%;
+    }
+  }
+
   * {
     @apply border-border;
   }
@@ -159,6 +171,12 @@
       linear-gradient(hsl(var(--grid-line) / 0.14) 1px, transparent 1px),
       linear-gradient(90deg, hsl(var(--grid-line) / 0.14) 1px, transparent 1px);
     background-size: 32px 32px;
+  }
+
+  /* Keyboard focus never lands under the fixed header. */
+  a,
+  button {
+    scroll-margin-top: 5rem;
   }
 
   ::selection {
@@ -255,9 +273,15 @@
     @apply px-3 py-2 text-sm;
   }
 
+  .btn-icon {
+    @apply grid place-items-center rounded-sm text-muted-foreground hover:text-primary transition-colors duration-200;
+    width: var(--control);
+    height: var(--control);
+  }
+
   .text-link {
     /* The padding widens the touch target, and the margin keeps the text where it was. */
-    @apply -mx-2 px-2 inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200;
+    @apply -mx-2 px-2 inline-flex items-center gap-2 text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200;
     min-height: var(--control);
   }
 }

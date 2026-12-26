@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 
-const SectionHeading = ({ children }: { children: string }) => (
+const SectionHeading = ({ children, className = "mb-12" }: { children: string; className?: string }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.5 }}
-    className="mb-12"
+    className={className}
   >
     <h2 className="type-section">{children}</h2>
     <motion.div

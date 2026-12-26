@@ -78,13 +78,10 @@ typography:
 rounded:
   sm: 2px
 spacing:
-  "0.5": 2px
   "1": 4px
-  "1.5": 6px
   "2": 8px
   "3": 12px
   "4": 16px
-  "5": 20px
   "6": 24px
   "8": 32px
   "10": 40px
@@ -152,16 +149,18 @@ The site reads like an engineering drawing: a graph-paper ground, hairline rules
 
 Visitors are recruiters and engineers who arrive from a link and skim, often on a phone. So the rules favour fast scanning, one reading column and few choices.
 
-The live values are in `src/index.css` and `tailwind.config.ts`. This file mirrors them, and `src/test/design.test.ts` fails if the colours, heading sizes, layout sizes or corner radius disagree, or if a page uses a one-off font size, radius, colour or spacing step. Motion and font weights are not tested. Change both files together.
+The live values are in `src/index.css` and `tailwind.config.ts`. This file mirrors them, and `src/test/design.test.ts` fails if the colours, heading sizes, layout sizes or corner radius disagree, or if a page uses a one-off font size, radius, colour, spacing step or colour-change duration. Font weights are not tested. Change both files together.
 
 ### Where the rules come from
 
+Apple's guidelines are the base, and usability and accessibility win any conflict. There is one spacing scale. The other systems only fill gaps.
+
 | Source | Used here | Left out |
 | --- | --- | --- |
-| [Fluent 2](https://fluent2.microsoft.design/layout) | 4px base unit, 44px touch targets, reflow as the window grows | Its breakpoints, because Tailwind's are already in place |
-| [Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) | 64px and 96px layout steps, one step down on small screens | The component library, made for dense enterprise tools |
-| [Atlassian](https://atlassian.design/foundations/spacing) | Small, medium and large spacing roles, optical corrections | The 80px ceiling, too tight between sections of a single long page |
-| [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/layout) | Most important content first, alignment, grouping, larger text sizes | Platform materials and native bars |
+| [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/layout) | The base: important content first, alignment, grouping, contrast, 44px controls, larger text, optional motion | Platform materials and native bars |
+| [Fluent 2](https://fluent2.microsoft.design/layout) | 4px base unit, reflow as the window grows | Its breakpoints, because Tailwind's are already in place |
+| [Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) | The spacing scale, and sections one step down on small screens | The component library, made for dense enterprise tools |
+| [Atlassian](https://atlassian.design/foundations/spacing) | Roles for small, medium and large spacing, optical corrections | The 80px ceiling, too tight between sections of a single long page |
 | [Material 3](https://m3.material.io/foundations/layout/breakpoints/overview) | One pane on medium windows | Multi-pane app layouts, because there is no app here |
 | [Ant Design](https://ant.design/docs/spec/layout/) | Even numbers and a fixed gutter | The 24-column grid, meant for dashboards |
 
@@ -183,6 +182,8 @@ Big Shoulders Display is for the name, section headings and group headings. Arch
 | Group heading | `type-group` | 30px | 30px |
 | Subgroup heading | `type-subgroup` | 24px | 24px |
 | Card title | `text-xl font-semibold` | 20px | 20px, 24px on the lead card |
+| Case study tagline | `text-xl md:text-2xl` | 20px | 24px |
+| Item title in a list | `font-semibold` | 16px | 16px |
 | Lead text | `text-lg` | 18px | 18px, 20px in the hero |
 | Body | none | 16px | 16px |
 | Label and link | `text-sm` | 14px | 14px |
@@ -194,9 +195,9 @@ Running text stops at `max-w-measure` (60ch), about 70 to 75 characters in Archi
 
 **Grid.** One centred column, 1152px at most, with a 24px gutter at every width. The gutter only shrinks on a phone with very large text. Wrap each section in `page-section` and its content in `page-column`. Anything outside a section, such as the header, uses `page-gutter`. The graph paper behind it repeats every 32px, and section padding is two squares on phones and three from 768px.
 
-**Spacing.** Use only the steps in the token list, all from Tailwind's scale.
+**Spacing.** Use only the steps in the token list: 4, 8, 12, 16, 24, 32, 40, 48, 64 and 96px. They are all on Carbon's scale, and other systems' in-between steps, such as 6 and 20px, are not used.
 
-- 2 to 8px: inside a component, such as an icon and its label.
+- 4 and 8px: inside a component, such as an icon and its label.
 - 12 to 24px: between items in a group, and padding in cards and buttons.
 - 32 to 48px: between groups, and below a section heading.
 - 64 and 96px: between groups of projects, and around sections.
@@ -219,6 +220,14 @@ Space inside a group is always smaller than the space around it. A negative marg
 
 Nothing is removed on small screens except the scroll ruler. The page never scrolls sideways from 320px up. On a phone with text at 200%, cards and buttons narrow their side padding to 8px, scaled with the text, so words stay whole. Only the email address breaks, before the @.
 
+**Accessibility.** From Apple's guidelines, met in both themes.
+
+- Text has at least 4.5:1 contrast. Someone whose device asks for more contrast gets stronger text and borders.
+- Controls are at least 44px. Buttons sit at least 12px apart and links without a border 24px.
+- Colour never carries meaning alone. The current section also has an underline.
+- Keyboard focus is always visible and never hidden by the header.
+- Text can grow to 200%, and motion stops for anyone who asks for less.
+
 ## Shapes
 
 Corners are 2px everywhere, through `rounded-sm`. Borders are one hairline. The crosshair mark appears on a featured card on hover.
@@ -230,6 +239,7 @@ The name assembles once on load, then sleeps until the cursor returns. Heading r
 ## Components
 
 - **Buttons:** `btn-solid` for the one main action in a group, `btn-line` for the others, `btn-line-sm` in toolbars. All have a border, so they share a height.
+- **Icon buttons:** `btn-icon`, a 44px square with a 20px icon.
 - **Icons:** [Tabler](https://tabler.io/icons) outline only, including logos. 16px beside text and 20px (`w-5 h-5`) alone in a button, always in the text's colour. `.tabler-icon` squares their line ends and sets the 1.5 stroke. Use one only where it says what a link does or where it goes.
 - **Screenshots:** a tiny blurred copy (`blurred` in `src/data/projects.ts`) fills the space until the real one loads. A new screenshot needs its own.
 - **Text links:** `text-link` for links that stand alone. It is 44px high, with side padding that widens the target without moving the text.

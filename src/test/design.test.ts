@@ -81,7 +81,7 @@ describe("pages stay inside the design system", () => {
 
   it.each(files)("%s", (file) => {
     const code = readFileSync(file, "utf8");
-    const oneOffs = code.match(/\b(?:text|rounded|leading|tracking)-\[[^\]]+\]|\bborderRadius\b|-\[#[0-9a-f]+\]/gi) ?? [];
+    const oneOffs = code.match(/\b(?:text|rounded|leading|tracking)-\[[^\]]+\]|\bborderRadius\b|-\[#[0-9a-f]+\]|\bduration-(?!200\b)\d+/gi) ?? [];
     // Negative margins are optical corrections, so they are not matched.
     const spacing = [...code.matchAll(/(?<=[\s"'`:])(?:[pm][xytrbl]?|gap(?:-[xy])?|space-[xy])-(\[[^\]]+\]|[\w.]+)(?=[\s"'`])/g)];
     expect([...oneOffs, ...spacing.filter((m) => !steps.has(m[1])).map((m) => m[0])]).toEqual([]);

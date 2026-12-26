@@ -55,7 +55,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-200 ${
         scrolled || mobileOpen
           ? "bg-background/90 backdrop-blur-xl border-border"
           : "bg-background/0 border-transparent"
@@ -105,7 +105,7 @@ const Navbar = () => {
           <button
             ref={menuButton}
             onClick={() => setMobileOpen((v) => !v)}
-            className="grid place-items-center w-11 h-11 -mr-3 rounded-sm text-muted-foreground hover:text-primary transition-colors"
+            className="btn-icon -mr-3"
             aria-label="Menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -135,7 +135,7 @@ const Navbar = () => {
                   href={homePrefix + item.href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={active === item.href ? "location" : undefined}
-                  className="font-medium text-foreground aria-[current]:text-primary hover:text-primary py-3 transition-colors duration-200"
+                  className="font-medium text-foreground underline-offset-8 decoration-2 aria-[current]:text-primary aria-[current]:underline hover:text-primary py-3 transition-colors duration-200"
                 >
                   {item.label}
                 </a>

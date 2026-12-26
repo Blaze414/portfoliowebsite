@@ -9,7 +9,7 @@ const ThemeToggle = () => {
     <motion.button
       whileTap={{ scale: 0.9 }}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="grid place-items-center w-11 h-11 md:-mr-3 rounded-sm text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-200"
+      className="btn-icon md:-mr-3"
     >
       <IconSun aria-hidden="true" className="w-5 h-5 hidden dark:block" />
       <IconMoon aria-hidden="true" className="w-5 h-5 block dark:hidden" />

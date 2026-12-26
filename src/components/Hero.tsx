@@ -33,7 +33,7 @@ const Hero = () => (
           </a>
         </Magnetic>
         <ResumePreview
-          className="inline-block py-3 font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200"
+          className="text-link text-base"
         >
           Résumé (PDF)
         </ResumePreview>

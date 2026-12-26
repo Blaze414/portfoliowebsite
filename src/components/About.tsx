@@ -12,7 +12,7 @@ const About = () => (
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="space-y-4"
+          className="max-w-measure space-y-4"
         >
           <p className="text-muted-foreground leading-relaxed">
             I'm a software engineer with a Bachelor of
@@ -48,10 +48,10 @@ const About = () => (
             <h3 className="type-subgroup mb-4">Experience</h3>
             <div className="space-y-4">
               <div className="border-l-2 border-border pl-4">
-                <p className="font-medium text-foreground">
+                <p className="font-semibold text-foreground">
                   Software Engineer Intern
                 </p>
-                <p className="text-sm text-muted-foreground mt-0.5">
+                <p className="text-sm text-muted-foreground mt-1">
                   RTOLogic · May – Aug 2026
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -59,10 +59,10 @@ const About = () => (
                 </p>
               </div>
               <div className="border-l-2 border-border pl-4">
-                <p className="font-medium text-foreground">
+                <p className="font-semibold text-foreground">
                   Research Assistant Intern
                 </p>
-                <p className="text-sm text-muted-foreground mt-0.5">
+                <p className="text-sm text-muted-foreground mt-1">
                   Haemograph Pty · May – Sep 2024
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -70,10 +70,10 @@ const About = () => (
                 </p>
               </div>
               <div className="border-l-2 border-border pl-4">
-                <p className="font-medium text-foreground">
+                <p className="font-semibold text-foreground">
                   Junior IT All Rounder Intern
                 </p>
-                <p className="text-sm text-muted-foreground mt-0.5">
+                <p className="text-sm text-muted-foreground mt-1">
                   AAKonsult Pty · Feb – May 2024
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -87,18 +87,18 @@ const About = () => (
             <h3 className="type-subgroup mb-4">Education</h3>
             <div className="space-y-4">
             <div className="border-l-2 border-border pl-4">
-              <p className="font-medium text-foreground">
+              <p className="font-semibold text-foreground">
                 Professional Year in Engineering
               </p>
-              <p className="text-sm text-muted-foreground mt-0.5">
+              <p className="text-sm text-muted-foreground mt-1">
                 Engineers Australia · Aug 2025 – Aug 2026
               </p>
             </div>
             <div className="border-l-2 border-border pl-4">
-              <p className="font-medium text-foreground">
+              <p className="font-semibold text-foreground">
                 B.Eng (Honours) — Software
               </p>
-              <p className="text-sm text-muted-foreground mt-0.5">
+              <p className="text-sm text-muted-foreground mt-1">
                 Swinburne University of Technology · 2021 – 2024
               </p>
             </div>

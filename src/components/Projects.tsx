@@ -6,7 +6,7 @@ import SectionHeading from "./SectionHeading";
 import { Spotlight } from "./ui/spotlight";
 
 export const ProjectLinks = ({ project }: { project: Project }) => (
-  <div className="flex flex-wrap gap-x-5">
+  <div className="flex flex-wrap gap-x-6">
     {project.github && (
       <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-link">
         <IconBrandGithub aria-hidden="true" />
@@ -62,7 +62,7 @@ const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; inde
         </h3>
         <p className="text-muted-foreground leading-relaxed mb-4 text-pretty">{project.description}</p>
         <p className="type-tech mb-3">{project.tech.join(", ")}</p>
-        <div className={`flex flex-wrap gap-x-5 ${lead ? "" : "lg:mt-auto"}`}>
+        <div className={`flex flex-wrap gap-x-6 ${lead ? "" : "lg:mt-auto"}`}>
           <CaseStudyLink project={project} />
           <ProjectLinks project={project} />
         </div>
@@ -72,7 +72,7 @@ const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; inde
 );
 
 const ProjectRow = ({ project }: { project: Project }) => (
-  <li className="grid md:grid-cols-[15rem_1fr] lg:grid-cols-[15rem_1fr_13rem] gap-x-8 gap-y-2 py-5 border-t border-border">
+  <li className="grid md:grid-cols-[15rem_1fr] lg:grid-cols-[15rem_1fr_13rem] gap-x-8 gap-y-2 py-6 border-t border-border">
     <h4 className="font-semibold text-foreground text-balance">{project.title}</h4>
     <div>
       <p className="text-muted-foreground leading-relaxed max-w-measure text-pretty">{project.description}</p>
@@ -88,9 +88,9 @@ const ProjectRow = ({ project }: { project: Project }) => (
 const Projects = () => (
   <section id="projects" className="page-section">
     <div className="page-column">
-      <SectionHeading>Things I've built</SectionHeading>
+      <SectionHeading className="mb-6">Things I've built</SectionHeading>
 
-      <nav aria-label="Project groups" className="-mt-6 mb-8 flex flex-wrap gap-x-6">
+      <nav aria-label="Project groups" className="mb-8 flex flex-wrap gap-x-6">
         {projectGroups.map((group) => (
           <a key={group.name} href={`#${groupId(group.name)}`} className="text-link">
             {group.name}

@@ -66,7 +66,7 @@ export function Spotlight({ size = 220, springOptions = { bounce: 0 } }: Spotlig
   return (
     <motion.div
       ref={containerRef}
-      className="pointer-events-none absolute rounded-full blur-2xl transition-opacity duration-300"
+      className="pointer-events-none absolute rounded-full blur-2xl transition-opacity duration-200"
       style={{
         width: size,
         height: size,

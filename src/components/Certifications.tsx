@@ -26,7 +26,7 @@ const CertCard = ({ cert }: { cert: Certification }) => {
     <>
       <Spotlight size={160} />
       <div className="relative z-10 flex-1 min-w-0">
-        <p className="font-medium text-foreground leading-snug">
+        <p className="font-semibold text-foreground leading-snug">
           {cert.name}
         </p>
         <p className="text-sm text-muted-foreground mt-1">{cert.issuer}</p>
