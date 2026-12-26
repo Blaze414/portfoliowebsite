@@ -235,6 +235,7 @@ The name assembles once on load, then sleeps until the cursor returns. Heading r
 - **Hero name:** drawn on a canvas as a particle grid that moves away from the cursor. The first frame must be legible without `requestAnimationFrame`, because browsers pause it in background tabs. The real `h1` stays in the DOM.
 - **Project links:** say "Case study", "Source", "Live demo" or "Website". A marketing page is never called a demo.
 - **Navigation:** the header marks the current section with a sliding orange underline. Links above the projects jump to each group.
+- **Case study video:** a silent diagram in the dark theme's colours, placed under the paragraph it explains. It has controls, a caption and a poster, never plays by itself, and loads only when played. Its text is at least 13px when the video is shown on a 320px screen.
 - **Résumé preview:** the PDF viewer's toolbar uses the site's colours, corners and 44px buttons, set in `src/index.css`. Its page buttons appear only when the résumé has more than one page.
 
 ## Do's and Don'ts

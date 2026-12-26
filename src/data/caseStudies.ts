@@ -8,7 +8,13 @@ export interface CaseStudy {
   tagline: string;
   /** Shown in search results and link previews. */
   description: string;
-  sections: { title: string; paragraphs: string[]; link?: { text: string; href: string } }[];
+  sections: {
+    title: string;
+    paragraphs: string[];
+    link?: { text: string; href: string };
+    /** Shown after the first paragraph. The files are in public/, and the paragraph must tell the same story in words. */
+    video?: { src: string; poster: string; width: number; height: number; caption: string };
+  }[];
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -190,6 +196,13 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "The hardest part",
+        video: {
+          src: "/video/hakios-boot-hang.mp4",
+          poster: "/video/hakios-boot-hang.webp",
+          width: 1280,
+          height: 900,
+          caption: "How one driver's unfinished request hung another. 28 seconds, no sound.",
+        },
         paragraphs: [
           "About one start in five hung, and not always in the same driver. The driver that hung wasn't the cause. An earlier one had asked the phone's secure firmware to do something, been told \"interrupted\" 100 times and given up. That left the firmware stuck for whichever driver came next. Now every driver keeps going until its request finishes.",
           "Recording video could also freeze the whole phone. The camera and video drivers could both pick the same hardware register before either had written to it. They now share a lock and claim the register as they write it. The video encoder also needed a protected memory setup, as it has on Android.",
