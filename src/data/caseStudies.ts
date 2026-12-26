@@ -201,7 +201,7 @@ export const caseStudies: CaseStudy[] = [
           poster: "/video/hakios-boot-hang.webp",
           width: 1280,
           height: 900,
-          caption: "How one driver's unfinished request hung another. 28 seconds, no sound.",
+          caption: "How one driver's unfinished request hung another. 40 seconds, no sound.",
         },
         paragraphs: [
           "About one start in five hung, and not always in the same driver. The driver that hung wasn't the cause. An earlier one had asked the phone's secure firmware to do something, been told \"interrupted\" 100 times and given up. That left the firmware stuck for whichever driver came next. Now every driver keeps going until its request finishes.",
