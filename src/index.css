@@ -361,3 +361,12 @@
     scrollbar-color: hsl(var(--muted-foreground)) hsl(var(--secondary));
   }
 }
+
+/* Square ends and corners, to match the hairlines and boxes. Outside the layers, because Tailwind drops
+   layered classes that only a package uses. :where() lets a size class on an icon win. */
+:where(.tabler-icon) {
+  @apply w-4 h-4 shrink-0;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}

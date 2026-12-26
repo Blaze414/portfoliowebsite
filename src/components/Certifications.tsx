@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { IconExternalLink } from "@tabler/icons-react";
 import SectionHeading from "./SectionHeading";
 import { Spotlight } from "./ui/spotlight";
 
@@ -31,7 +31,7 @@ const CertCard = ({ cert }: { cert: Certification }) => {
         </p>
         <p className="text-sm text-muted-foreground mt-1">{cert.issuer}</p>
       </div>
-      <ExternalLink className="relative z-10 w-4 h-4 shrink-0 mt-1 text-muted-foreground group-hover:text-primary transition-colors duration-200" />
+      <IconExternalLink aria-hidden="true" className="relative z-10 shrink-0 mt-1 text-muted-foreground group-hover:text-primary transition-colors duration-200" />
     </>
   );
 

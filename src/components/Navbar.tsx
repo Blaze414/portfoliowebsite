@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { IconMenu2, IconX } from "@tabler/icons-react";
 import ThemeToggle from "./ThemeToggle";
 import { Magnetic } from "./ui/magnetic";
 
@@ -110,7 +110,7 @@ const Navbar = () => {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <IconX aria-hidden="true" className="w-5 h-5" /> : <IconMenu2 aria-hidden="true" className="w-5 h-5" />}
           </button>
         </div>
       </div>

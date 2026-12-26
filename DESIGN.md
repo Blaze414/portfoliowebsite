@@ -230,6 +230,7 @@ The name assembles once on load, then sleeps until the cursor returns. Heading r
 ## Components
 
 - **Buttons:** `btn-solid` for the one main action in a group, `btn-line` for the others, `btn-line-sm` in toolbars. All have a border, so they share a height.
+- **Icons:** [Tabler](https://tabler.io/icons) outline only, including logos. 16px beside text and 20px (`w-5 h-5`) alone in a button, always in the text's colour. `.tabler-icon` squares their line ends and sets the 1.5 stroke. Use one only where it says what a link does or where it goes.
 - **Text links:** `text-link` for links that stand alone. It is 44px high, with side padding that widens the target without moving the text.
 - **Cards:** `spec-card`, with 24px padding, or 32px on the lead card from 1024px.
 - **Hero name:** drawn on a canvas as a particle grid that moves away from the cursor. The first frame must be legible without `requestAnimationFrame`, because browsers pause it in background tabs. The real `h1` stays in the DOM.

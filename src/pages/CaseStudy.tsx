@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import PageShell from "@/components/PageShell";
 import { ProjectLinks } from "@/components/Projects";
 import { caseStudies } from "@/data/caseStudies";
@@ -20,7 +20,7 @@ const CaseStudy = () => {
       <article className="page-gutter pt-24 pb-16">
         <div className="page-column">
           <a href="/#projects" className="text-link">
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <IconArrowLeft aria-hidden="true" />
             All projects
           </a>
           <h1 className="mt-4 type-page">{project.title}</h1>
@@ -79,7 +79,7 @@ const CaseStudy = () => {
 
           <a href={`/work/${next.slug}`} className="text-link">
             Next case study: {next.project}
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <IconArrowRight aria-hidden="true" />
           </a>
         </div>
       </article>

@@ -1,4 +1,4 @@
-import { Download, ExternalLink } from "lucide-react";
+import { IconDownload, IconExternalLink } from "@tabler/icons-react";
 import { lazy, Suspense, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
@@ -50,11 +50,11 @@ const ResumePreview = ({ className, children }: { className: string; children: R
             <DialogTitle className="mr-auto font-display text-2xl font-bold">Résumé</DialogTitle>
             <DialogDescription className="sr-only">Preview of Al Zadid Yusuf's résumé</DialogDescription>
             <a href={RESUME} download className="btn-line-sm">
-              <Download className="w-4 h-4" aria-hidden="true" />
+              <IconDownload aria-hidden="true" />
               Download
             </a>
             <a href={RESUME} target="_blank" rel="noopener noreferrer" className="btn-line-sm">
-              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              <IconExternalLink aria-hidden="true" />
               Open file
             </a>
           </header>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, FileText, Github } from "lucide-react";
+import { IconBrandGithub, IconExternalLink, IconFileText } from "@tabler/icons-react";
 import { caseStudies } from "@/data/caseStudies";
 import { featuredProjects, projectGroups, type FeaturedProject, type Project } from "@/data/projects";
 import SectionHeading from "./SectionHeading";
@@ -9,13 +9,13 @@ export const ProjectLinks = ({ project }: { project: Project }) => (
   <div className="flex flex-wrap gap-x-5">
     {project.github && (
       <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-link">
-        <Github className="w-4 h-4" aria-hidden="true" />
+        <IconBrandGithub aria-hidden="true" />
         Source<span className="sr-only"> for {project.title}</span>
       </a>
     )}
     {project.site && (
       <a href={project.site.url} target="_blank" rel="noopener noreferrer" className="text-link">
-        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+        <IconExternalLink aria-hidden="true" />
         {project.site.label}<span className="sr-only"> for {project.title}</span>
       </a>
     )}
@@ -26,7 +26,7 @@ const CaseStudyLink = ({ project }: { project: Project }) => {
   const study = caseStudies.find((c) => c.project === project.title);
   return study ? (
     <a href={`/work/${study.slug}`} className="text-link">
-      <FileText className="w-4 h-4" aria-hidden="true" />
+      <IconFileText aria-hidden="true" />
       Case study<span className="sr-only"> for {project.title}</span>
     </a>
   ) : null;

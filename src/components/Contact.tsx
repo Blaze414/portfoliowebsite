@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, MapPin, Github, Linkedin, FileText } from "lucide-react";
+import { IconBrandGithub, IconBrandLinkedin, IconBrandX, IconFileText, IconMail, IconWorld } from "@tabler/icons-react";
 import ResumePreview from "./ResumePreview";
 
 const Contact = () => (
@@ -31,7 +31,7 @@ const Contact = () => (
           href="mailto:yusufalzadid@gmail.com"
           className="btn-solid"
         >
-          <Mail className="w-4 h-4" />
+          <IconMail aria-hidden="true" />
           <span>yusufalzadid<wbr />@gmail.com</span>
         </a>
         <a
@@ -40,7 +40,7 @@ const Contact = () => (
           rel="noopener noreferrer"
           className="btn-line"
         >
-          <Github className="w-4 h-4" />
+          <IconBrandGithub aria-hidden="true" />
           GitHub
         </a>
         <a
@@ -49,7 +49,7 @@ const Contact = () => (
           rel="noopener noreferrer"
           className="btn-line"
         >
-          <Linkedin className="w-4 h-4" />
+          <IconBrandLinkedin aria-hidden="true" />
           LinkedIn
         </a>
         <a
@@ -58,15 +58,13 @@ const Contact = () => (
           rel="noopener noreferrer"
           className="btn-line"
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-          </svg>
+          <IconBrandX aria-hidden="true" />
           X
         </a>
         <ResumePreview
           className="btn-line"
         >
-          <FileText className="w-4 h-4" />
+          <IconFileText aria-hidden="true" />
           Résumé
         </ResumePreview>
       </motion.div>
@@ -78,7 +76,7 @@ const Contact = () => (
         transition={{ duration: 0.5, delay: 0.2 }}
         className="flex items-center justify-center gap-2 text-muted-foreground"
       >
-        <MapPin className="w-4 h-4" />
+        <IconWorld aria-hidden="true" />
         Open to roles worldwide
       </motion.div>
     </div>
