@@ -15,7 +15,7 @@ const Hero = () => (
         game consoles and phones other people have given up on.
       </p>
 
-      <div className="flex items-center gap-4 flex-wrap">
+      <div className="flex items-center gap-x-6 gap-y-4 flex-wrap">
         <Magnetic range={100} intensity={0.25}>
           <a
             href="#projects"

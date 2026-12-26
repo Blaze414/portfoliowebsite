@@ -42,7 +42,7 @@ export function Spotlight({ size = 220, springOptions = { bounce: 0 } }: Spotlig
   );
 
   useEffect(() => {
-    if (!parent) return;
+    if (!parent || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const refreshRect = () => {
       rectRef.current = parent.getBoundingClientRect();
     };

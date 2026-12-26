@@ -163,6 +163,13 @@
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    /* The résumé preview and its backdrop. */
+    [data-state] {
+      animation: none !important;
+    }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Archivo', system-ui, -apple-system, sans-serif;

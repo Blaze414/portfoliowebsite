@@ -124,7 +124,7 @@ const Navbar = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
             id="mobile-menu"
             className="md:hidden overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl"
           >

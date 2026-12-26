@@ -223,7 +223,8 @@ Nothing is removed on small screens except the scroll ruler. The page never scro
 **Accessibility.** From Apple's guidelines, met in both themes.
 
 - Text has at least 4.5:1 contrast. Someone whose device asks for more contrast gets stronger text and borders.
-- Controls are at least 44px. Buttons sit at least 12px apart and links without a border 24px.
+- Controls are at least 44px. Buttons sit at least 12px apart and links without a border 24px, measured between the edges you can see.
+- Hairlines are faint on purpose (about 1.7:1), so nothing depends on seeing one. They reach at least 5:1 when more contrast is asked for.
 - Colour never carries meaning alone. The current section also has an underline.
 - Keyboard focus is always visible and never hidden by the header.
 - Text can grow to 200%, and motion stops for anyone who asks for less.
@@ -234,7 +235,7 @@ Corners are 2px everywhere, through `rounded-sm`. Borders are one hairline. The 
 
 ## Motion & Micro-interaction
 
-The name assembles once on load, then sleeps until the cursor returns. Heading rules draw in from the left and featured cards fade in one after another. Colour changes take 200ms. Everything respects `prefers-reduced-motion`.
+The name assembles once on load, then sleeps until the cursor returns. Heading rules draw in from the left and featured cards fade in one after another. Colour changes and the phone menu take 200ms. Everything respects `prefers-reduced-motion`.
 
 ## Components
 
