@@ -1,4 +1,5 @@
 import bbtube from "@/assets/projects/bbtube.webp";
+import hakios from "@/assets/projects/hakios.webp";
 import hrOnboarding from "@/assets/projects/hr-onboarding.webp";
 import mameNx from "@/assets/projects/mame-nx.webp";
 import ps5Themes from "@/assets/projects/ps5-themes.webp";
@@ -10,10 +11,12 @@ export interface Project {
   github?: string;
   /** A running demo or the project's own website. */
   site?: { label: "Live demo" | "Website"; url: string };
+  /** Shown on the featured cards and at the top of a case study. */
+  image?: { src: string; alt: string; width: number; height: number };
 }
 
 export interface FeaturedProject extends Project {
-  image: { src: string; alt: string; width: number; height: number };
+  image: NonNullable<Project["image"]>;
 }
 
 export const featuredProjects: FeaturedProject[] = [
@@ -80,6 +83,12 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
         description:
           "Port of HakiOS, which runs Apple's open-source XNU kernel on Android phones, to a new Qualcomm chip. The display, touch and rear flash work. Cameras, audio, Wi-Fi and GPS partly work.",
         tech: ["C", "ARM64", "XNU kernel", "Device drivers"],
+        image: {
+          src: hakios,
+          alt: "The iOS 16.5 home screen captured on the Xiaomi 12 Pro, beside a photo of the HakiOS loader's start-up text on the phone",
+          width: 1280,
+          height: 800,
+        },
       },
       {
         title: "postmarketOS on the Xiaomi 12 Pro",
@@ -228,7 +237,7 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
   },
 ];
 
-export const allProjects: (Project & Partial<FeaturedProject>)[] = [
+export const allProjects: Project[] = [
   ...featuredProjects,
   ...projectGroups.flatMap((group) => group.projects),
 ];
