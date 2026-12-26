@@ -22,11 +22,19 @@ export const ProjectLinks = ({ project }: { project: Project }) => (
   </div>
 );
 
+const CaseStudyLink = ({ project }: { project: Project }) => {
+  const study = caseStudies.find((c) => c.project === project.title);
+  return study ? (
+    <a href={`/work/${study.slug}`} className="text-link">
+      <FileText className="w-4 h-4" aria-hidden="true" />
+      Case study<span className="sr-only"> for {project.title}</span>
+    </a>
+  ) : null;
+};
+
 const groupId = (name: string) => name.toLowerCase().replace(/ /g, "-");
 
-const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; index: number; lead: boolean }) => {
-  const study = caseStudies.find((c) => c.project === project.title);
-  return (
+const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; index: number; lead: boolean }) => (
   <motion.article
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -54,19 +62,13 @@ const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; inde
         <p className="text-muted-foreground leading-relaxed mb-4 text-pretty">{project.description}</p>
         <p className="type-tech mb-3">{project.tech.join(", ")}</p>
         <div className={`flex flex-wrap gap-x-5 ${lead ? "" : "lg:mt-auto"}`}>
-          {study && (
-            <a href={`/work/${study.slug}`} className="text-link">
-              <FileText className="w-4 h-4" aria-hidden="true" />
-              Case study<span className="sr-only"> for {project.title}</span>
-            </a>
-          )}
+          <CaseStudyLink project={project} />
           <ProjectLinks project={project} />
         </div>
       </div>
     </div>
   </motion.article>
-  );
-};
+);
 
 const ProjectRow = ({ project }: { project: Project }) => (
   <li className="grid md:grid-cols-[15rem_1fr] lg:grid-cols-[15rem_1fr_13rem] gap-x-8 gap-y-2 py-5 border-t border-border">
@@ -76,6 +78,7 @@ const ProjectRow = ({ project }: { project: Project }) => (
       <p className="type-tech mt-2">{project.tech.join(", ")}</p>
     </div>
     <div className="md:col-start-2 lg:col-start-3 lg:-mt-2.5">
+      <CaseStudyLink project={project} />
       <ProjectLinks project={project} />
     </div>
   </li>

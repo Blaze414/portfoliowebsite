@@ -76,6 +76,12 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
     name: "Consoles and devices",
     projects: [
       {
+        title: "HakiOS on the Xiaomi 12 Pro",
+        description:
+          "Port of HakiOS, which runs Apple's open-source XNU kernel on Android phones, to a new Qualcomm chip. The display, touch and rear flash work. Cameras, audio, Wi-Fi and GPS partly work.",
+        tech: ["C", "ARM64", "XNU kernel", "Device drivers"],
+      },
+      {
         title: "postmarketOS on the Xiaomi 12 Pro",
         description:
           "Mainline Linux port derived from the existing Xiaomi 12 port. Display, touch, GPU, Wi-Fi and Bluetooth work. Internal speakers, modem and camera do not yet.",
@@ -220,4 +226,9 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
       },
     ],
   },
+];
+
+export const allProjects: (Project & Partial<FeaturedProject>)[] = [
+  ...featuredProjects,
+  ...projectGroups.flatMap((group) => group.projects),
 ];

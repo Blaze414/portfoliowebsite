@@ -3,7 +3,7 @@
 export interface CaseStudy {
   /** The page is served at /work/<slug>. */
   slug: string;
-  /** Matches a featured project's title. */
+  /** Matches a project's title. */
   project: string;
   tagline: string;
   /** Shown in search results and link previews. */
@@ -155,6 +155,56 @@ export const caseStudies: CaseStudy[] = [
         title: "What's still open",
         paragraphs: [
           "I tested the fix by playing, and the project has no automated tests. The MAME2003-Plus change also saves the first Mortal Kombat's sound board, which mine doesn't yet, so I'd bring that over next.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "hakios-xiaomi-12-pro",
+    project: "HakiOS on the Xiaomi 12 Pro",
+    tagline: "Getting Apple's open-source kernel to run on an Android phone",
+    description:
+      "How I ported HakiOS to the Xiaomi 12 Pro, with drivers in C, and tracked down a boot hang that seemed to move at random.",
+    sections: [
+      {
+        title: "The problem",
+        paragraphs: [
+          "HakiOS is an open-source project that runs XNU, the kernel inside iOS and macOS, on Android phones. It had been brought up on a phone with a different Qualcomm chip.",
+          "The Xiaomi 12 Pro has its own display, touch controller, graphics chip, cameras and Wi-Fi, so much of the existing driver code didn't fit.",
+        ],
+        link: { text: "See the HakiOS project", href: "https://github.com/oosexgang/hakios-xnu-kernel" },
+      },
+      {
+        title: "What I built",
+        paragraphs: [
+          "The kernel, the loader and much of the design come from HakiOS. I made the port for this phone. Some drivers, such as touch, are new. Others adapt HakiOS drivers to the new chip.",
+          "The phone now starts to the iOS 16.5 home screen, with a working display, touch and buttons. The cameras take photos, and Wi-Fi joins a network.",
+        ],
+      },
+      {
+        title: "The key decision",
+        paragraphs: [
+          "Everything loads over USB and runs from memory. Nothing is written to the phone's storage, so a restart brings Android back. That made it safe to try a driver, watch it fail and try again.",
+          "The cost is that nothing is kept after a restart, and every start needs a computer.",
+        ],
+      },
+      {
+        title: "The hardest part",
+        paragraphs: [
+          "About one start in five hung, and not always in the same driver. The driver that hung wasn't the cause. An earlier one had asked the phone's secure firmware to do something, been told \"interrupted\" 100 times and given up. That left the firmware stuck for whichever driver came next. Now every driver keeps going until its request finishes.",
+          "Recording video could also freeze the whole phone. The camera and video drivers could both pick the same hardware register before either had written to it. They now share a lock and claim the register as they write it. The video encoder also needed a protected memory setup, as it has on Android.",
+        ],
+      },
+      {
+        title: "The result",
+        paragraphs: [
+          "I added counters to the display driver, because a screenshot can't show tearing. In the same test of about 5,300 moving frames, torn updates fell from 779 to 90.",
+        ],
+      },
+      {
+        title: "What's still open",
+        paragraphs: [
+          "It's an experiment, not a phone for daily use. There is no mobile network, storage is read-only, and Bluetooth keyboards connect but don't type. The code for this phone is private.",
         ],
       },
     ],
