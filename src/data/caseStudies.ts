@@ -11,7 +11,7 @@ export interface CaseStudy {
   sections: {
     title: string;
     paragraphs: string[];
-    link?: { text: string; href: string };
+    links?: { text: string; href: string }[];
     /** Shown after the first paragraph. The files are in public/, and the paragraph must tell the same story in words. */
     video?: { src: string; poster: string; width: number; height: number; caption: string };
   }[];
@@ -56,13 +56,17 @@ export const caseStudies: CaseStudy[] = [
         paragraphs: [
           "More than 50 GitHub stars and about 5,000 release downloads. The 93 end-to-end tests run on every push, and each problem found on a console gets its own test.",
           "Another open-source PS5 theme manager, ProsperoThemes, ported the project's ATRAC9 audio encoder to C# for its home music feature, and credits it.",
+          "Another developer rebuilt it for newer PS5 firmware (14.00 to 14.42), credited the original and sent the change back as a pull request.",
         ],
-        link: { text: "See the credit in ProsperoThemes", href: "https://github.com/Darkatek7/ProsperoThemes#license" },
+        links: [
+          { text: "See the credit in ProsperoThemes", href: "https://github.com/Darkatek7/ProsperoThemes#license" },
+          { text: "See the pull request", href: "https://github.com/Blaze414/ps5-theme/pull/5" },
+        ],
       },
       {
         title: "What's still open",
         paragraphs: [
-          "It has been tested on one firmware version, and the rest-mode fix needs confirming on more consoles.",
+          "I've only tested it on one firmware version, and the rest-mode fix needs confirming on more consoles.",
         ],
       },
     ],
@@ -152,10 +156,12 @@ export const caseStudies: CaseStudy[] = [
           "Mortal Kombat, Mortal Kombat II and Ultimate Mortal Kombat 3 now save and load. I released the fix in August 2026.",
           "Two months later, the MAME2003-Plus project added save support for the same games in a separate change. It found the same faults in the graphics processor, sound processor and sound timer.",
         ],
-        link: {
-          text: "See the MAME2003-Plus change",
-          href: "https://github.com/libretro/mame2003-plus-libretro/pull/2073",
-        },
+        links: [
+          {
+            text: "See the MAME2003-Plus change",
+            href: "https://github.com/libretro/mame2003-plus-libretro/pull/2073",
+          },
+        ],
       },
       {
         title: "What's still open",
@@ -178,7 +184,7 @@ export const caseStudies: CaseStudy[] = [
           "HakiOS is an open-source project that runs XNU, the kernel inside iOS and macOS, on Android phones. It had been brought up on a phone with a different Qualcomm chip.",
           "The Xiaomi 12 Pro has its own display, touch controller, graphics chip, cameras and Wi-Fi, so much of the existing driver code didn't fit.",
         ],
-        link: { text: "See the HakiOS project", href: "https://github.com/oosexgang/hakios-xnu-kernel" },
+        links: [{ text: "See the HakiOS project", href: "https://github.com/oosexgang/hakios-xnu-kernel" }],
       },
       {
         title: "What I built",

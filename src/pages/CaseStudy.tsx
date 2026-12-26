@@ -38,7 +38,7 @@ const CaseStudy = () => {
           )}
 
           <div className="mt-12">
-            {study.sections.map(({ title, paragraphs, link, video }) => (
+            {study.sections.map(({ title, paragraphs, links, video }) => (
               <section key={title} className="grid md:grid-cols-[15rem_1fr] gap-x-8 gap-y-3 py-8 border-t border-border">
                 <h2 className="type-group">{title}</h2>
                 <div className="max-w-measure space-y-4 text-lg max-[16rem]:text-base leading-relaxed text-muted-foreground text-pretty">
@@ -63,10 +63,14 @@ const CaseStudy = () => {
                       )}
                     </Fragment>
                   ))}
-                  {link && (
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-link">
-                      {link.text}
-                    </a>
+                  {links && (
+                    <div className="flex flex-wrap gap-x-6">
+                      {links.map(({ text, href }) => (
+                        <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="text-link">
+                          {text}
+                        </a>
+                      ))}
+                    </div>
                   )}
                 </div>
               </section>
