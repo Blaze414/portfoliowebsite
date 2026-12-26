@@ -105,4 +105,58 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "mame-nx-reborn",
+    project: "MAME NX Reborn 2003 Plus",
+    tagline: "Making old arcade games survive a save and load",
+    description:
+      "How I turned an arcade emulator core into a standalone Nintendo Switch app, and got save states working in the Mortal Kombat games.",
+    sections: [
+      {
+        title: "The problem",
+        paragraphs: [
+          "MAME2003-Plus is an open-source arcade emulator that normally runs inside another app, RetroArch. I wanted it to run on a Nintendo Switch by itself, with an interface made for a controller.",
+          "I also wanted to save anywhere in a game. The Mortal Kombat games couldn't, because the core had no save support for their arcade boards.",
+        ],
+      },
+      {
+        title: "What I built",
+        paragraphs: [
+          "The emulation comes from the MAME2003-Plus project, and the first Switch version of MAME was made by lantus and MVG. I replaced the parts that relied on RetroArch with a Switch layer for video, sound, input and files, then added a game library, a pause menu and ten save slots per game.",
+        ],
+      },
+      {
+        title: "The key decision",
+        paragraphs: [
+          "A bad save can corrupt a running game. Before loading one, the app checks that it belongs to the same game and the same version of the save format. If a game can't be saved, the menu says why instead of hiding the option.",
+          "The cost is that a change to the save format makes older saves unusable, which happened in version 1.1.",
+        ],
+      },
+      {
+        title: "The hardest part",
+        paragraphs: [
+          "The first fault was in the graphics processor. It registered some memory for saving before that memory existed, which blocked saving in about 123 games.",
+          "With that fixed, Mortal Kombat II and Ultimate Mortal Kombat 3 could save, but loading brought them back silent or frozen. The sound processor and its board had never been saved, the timer that drives the sound didn't restart, and a processor paused by a speed shortcut was never woken up. Each fault only showed once the one before it was fixed.",
+          "One of my own fixes was also in the wrong file. The project had two copies, and I had edited the one that wasn't being compiled. It seemed to work only because an old build file was still being used.",
+        ],
+      },
+      {
+        title: "The result",
+        paragraphs: [
+          "Mortal Kombat, Mortal Kombat II and Ultimate Mortal Kombat 3 now save and load. I released the fix in August 2026.",
+          "Two months later, the MAME2003-Plus project added save support for the same games in a separate change. It found the same faults in the graphics processor, sound processor and sound timer.",
+        ],
+        link: {
+          text: "See the MAME2003-Plus change",
+          href: "https://github.com/libretro/mame2003-plus-libretro/pull/2073",
+        },
+      },
+      {
+        title: "What's still open",
+        paragraphs: [
+          "I tested the fix by playing, and the project has no automated tests. The MAME2003-Plus change also saves the first Mortal Kombat's sound board, which mine doesn't yet, so I'd bring that over next.",
+        ],
+      },
+    ],
+  },
 ];

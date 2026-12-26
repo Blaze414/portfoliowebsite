@@ -16,7 +16,7 @@ Personal portfolio site for Al Zadid Yusuf, a graduate software engineer. Exists
 Full-stack breadth across mobile (Flutter), web (React/Next.js/TypeScript), IoT (ESP32/MQTT), and cloud (AWS) — not a single-stack specialist. Early-career (2024 grad) with real internship experience, not just coursework. Do not describe him as "shipping production systems" or otherwise imply professional-scale production deployment he hasn't done — he builds real, working software (personal projects, internship work, coursework), not production systems at scale.
 
 ## Operating Context
-Home page with sections: Hero, Projects, About, Skills, Certifications, Contact. PS5 Themes and HR Onboarding also have case studies at `/work/<slug>`. Visitors mostly arrive via a shared link (LinkedIn, resume, GitHub) and skim on both desktop and mobile.
+Home page with sections: Hero, Projects, About, Skills, Certifications, Contact. PS5 Themes, HR Onboarding and MAME NX Reborn 2003 Plus also have case studies at `/work/<slug>`. Visitors mostly arrive via a shared link (LinkedIn, resume, GitHub) and skim on both desktop and mobile.
 
 ## Capabilities and Constraints
 - Content (bio, experience, education, projects, certs) is real and fixed — preserve it; do not fabricate new facts, testimonials, or metrics.
