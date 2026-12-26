@@ -56,7 +56,7 @@ const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; inde
           lead ? "" : "lg:h-auto lg:border-b lg:border-r-0"
         }`}
       />
-      <div className={`relative flex flex-col flex-1 p-6 md:justify-center ${lead ? "lg:p-8" : "lg:justify-start"}`}>
+      <div className={`relative flex flex-col flex-1 p-6 max-[16rem]:px-2 md:justify-center ${lead ? "lg:p-8" : "lg:justify-start"}`}>
         <h3 className={`font-semibold tracking-tight text-foreground mb-3 ${lead ? "text-2xl" : "text-xl"}`}>
           {project.title}
         </h3>

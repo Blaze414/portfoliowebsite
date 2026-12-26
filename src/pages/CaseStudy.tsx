@@ -41,7 +41,7 @@ const CaseStudy = () => {
             {study.sections.map(({ title, paragraphs, link, video }) => (
               <section key={title} className="grid md:grid-cols-[15rem_1fr] gap-x-8 gap-y-3 py-8 border-t border-border">
                 <h2 className="type-group">{title}</h2>
-                <div className="max-w-measure space-y-4 text-lg leading-relaxed text-muted-foreground text-pretty">
+                <div className="max-w-measure space-y-4 text-lg max-[16rem]:text-base leading-relaxed text-muted-foreground text-pretty">
                   {paragraphs.map((text, i) => (
                     <Fragment key={text}>
                       <p>{text}</p>

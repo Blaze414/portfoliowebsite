@@ -32,7 +32,7 @@ const Contact = () => (
           className="btn-solid"
         >
           <Mail className="w-4 h-4" />
-          yusufalzadid@gmail.com
+          <span>yusufalzadid<wbr />@gmail.com</span>
         </a>
         <a
           href="https://github.com/Blaze414"

@@ -35,7 +35,7 @@ const CertCard = ({ cert }: { cert: Certification }) => {
     </>
   );
 
-  const cls = "group relative overflow-hidden h-full flex items-start gap-3 p-4 spec-card hover:border-primary/60 transition-colors duration-200";
+  const cls = "group relative overflow-hidden h-full flex items-start gap-3 p-4 max-[16rem]:gap-1 max-[16rem]:px-2 spec-card hover:border-primary/60 transition-colors duration-200";
 
   return cert.link ? (
     <a href={cert.link} target="_blank" rel="noopener noreferrer" className={cls}>

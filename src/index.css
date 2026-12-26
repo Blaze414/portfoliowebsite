@@ -239,7 +239,7 @@
   }
 
   .btn-solid {
-    @apply px-6 py-3 border-foreground bg-foreground text-background hover:border-primary hover:bg-primary hover:text-primary-foreground;
+    @apply px-6 max-[16rem]:px-2 py-3 border-foreground bg-foreground text-background hover:border-primary hover:bg-primary hover:text-primary-foreground;
   }
 
   .btn-line,
@@ -248,7 +248,7 @@
   }
 
   .btn-line {
-    @apply px-6 py-3;
+    @apply px-6 max-[16rem]:px-2 py-3;
   }
 
   .btn-line-sm {

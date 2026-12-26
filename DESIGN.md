@@ -217,7 +217,7 @@ Space inside a group is always smaller than the space around it. A negative marg
 | 1024px | Lead card above three cards. Project rows gain a links column. Credentials in three columns, skills in five |
 | 1280px | The scroll ruler appears, once the margin can hold it |
 
-Nothing is removed on small screens except the scroll ruler. The page never scrolls sideways from 320px up. At 320px with text at 200%, long words may break across lines, but nothing is cut off.
+Nothing is removed on small screens except the scroll ruler. The page never scrolls sideways from 320px up. On a phone with text at 200%, cards and buttons narrow their side padding to 8px, scaled with the text, so words stay whole. Only the email address breaks, before the @.
 
 ## Shapes
 
