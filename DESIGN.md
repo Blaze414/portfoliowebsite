@@ -152,7 +152,7 @@ The site reads like an engineering drawing: a graph-paper ground, hairline rules
 
 Visitors are recruiters and engineers who arrive from a link and skim, often on a phone. So the rules favour fast scanning, one reading column and few choices.
 
-The live values are in `src/index.css` and `tailwind.config.ts`. This file mirrors them, and `src/test/design.test.ts` fails if the two disagree or if a page uses a value outside the system. Change both together.
+The live values are in `src/index.css` and `tailwind.config.ts`. This file mirrors them, and `src/test/design.test.ts` fails if the colours, heading sizes, layout sizes or corner radius disagree, or if a page uses a one-off font size, radius, colour or spacing step. Motion and font weights are not tested. Change both files together.
 
 ### Where the rules come from
 
@@ -162,12 +162,12 @@ The live values are in `src/index.css` and `tailwind.config.ts`. This file mirro
 | [Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) | 64px and 96px layout steps, one step down on small screens | The component library, made for dense enterprise tools |
 | [Atlassian](https://atlassian.design/foundations/spacing) | Small, medium and large spacing roles, optical corrections | The 80px ceiling, too tight between sections of a single long page |
 | [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/layout) | Most important content first, alignment, grouping, larger text sizes | Platform materials and native bars |
-| [Material 3](https://m3.material.io/foundations/layout/breakpoints/overview) | One pane on medium windows, comfortable line length | Multi-pane app layouts, because there is no app here |
+| [Material 3](https://m3.material.io/foundations/layout/breakpoints/overview) | One pane on medium windows | Multi-pane app layouts, because there is no app here |
 | [Ant Design](https://ant.design/docs/spec/layout/) | Even numbers and a fixed gutter | The 24-column grid, meant for dashboards |
 
 ## Colors
 
-Orange carries links on hover, the location in the hero, focus rings and the scroll ruler. The light theme uses a deeper orange because the bright one fails AA contrast on paper.
+Orange carries links on hover, the second half of the hero statement, focus rings and the scroll ruler. The light theme uses a deeper orange because the bright one fails AA contrast on paper.
 
 Use the theme names (`text-muted-foreground`, `border-border`), never a hex value in a component. Body text is the muted colour and headings are the full foreground colour, so weight and colour both show rank.
 
@@ -188,7 +188,7 @@ Big Shoulders Display is for the name, section headings and group headings. Arch
 | Label and link | `text-sm` | 14px | 14px |
 | Technology list | `type-tech` | 13px | 13px |
 
-Running text stops at `max-w-measure` (60ch). Nothing is smaller than 13px. Sizes are in rem so they follow the visitor's text size setting.
+Running text stops at `max-w-measure` (60ch), about 70 to 75 characters in Archivo. That is longer than the 40 to 60 Material suggests, but keeps project rows to two or three lines so the list stays quick to scan. Nothing is smaller than 13px. Sizes are in rem so they follow the visitor's text size setting.
 
 ## Layout
 
@@ -203,7 +203,7 @@ Running text stops at `max-w-measure` (60ch). Nothing is smaller than 13px. Size
 
 Space inside a group is always smaller than the space around it. A negative margin is allowed only to line up something optically, such as an icon button with the edge of the column.
 
-**Alignment.** Everything starts at the left edge of the column. Only the contact section and the 404 page are centred, because each asks for a single action. In lists, titles, text and links keep their own column edges from row to row.
+**Alignment.** Everything starts at the left edge of the column. Screenshots crop from the right, so their titles and sidebars stay visible. Only the contact section and the 404 page are centred, because each asks for a single action. In lists, titles, text and links keep their own column edges from row to row.
 
 **White space.** Rows of projects are dense and the space around sections is generous. Separate with space first, then a hairline. Use a card only for something with an image or a whole-surface link.
 
@@ -211,13 +211,13 @@ Space inside a group is always smaller than the space around it. A negative marg
 
 | Width | Layout |
 | --- | --- |
-| Below 640px | One column, menu button, full-width contact buttons |
+| Below 640px | One column, menu button, full-width contact buttons, skills in two columns |
 | 640px | Credentials in two columns |
-| 768px | Full navigation. Featured cards are full width with the image beside the text. Project rows are title and text, with links under the text |
+| 768px | Full navigation. Featured cards are full width with the image beside the text. Project rows are title and text, with links under the text. Skills in three columns |
 | 1024px | Lead card above three cards. Project rows gain a links column. Credentials in three columns, skills in five |
 | 1280px | The scroll ruler appears, once the margin can hold it |
 
-Nothing is removed on small screens except the scroll ruler. The page never scrolls sideways from 320px up.
+Nothing is removed on small screens except the scroll ruler. The page never scrolls sideways from 320px up. At 320px with text at 200%, long words may break across lines, but nothing is cut off.
 
 ## Shapes
 

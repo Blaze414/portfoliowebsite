@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import defaults from "tailwindcss/defaultTheme";
 import tailwind from "../../tailwind.config";
 
 const css = readFileSync("src/index.css", "utf8");
@@ -56,6 +57,19 @@ describe("DESIGN.md matches the live styles", () => {
     });
     expect(group("rounded").sm).toBe(px(cssVar("radius")));
     expect(new Set(Object.values(tailwind.theme.extend.borderRadius))).toEqual(new Set(["var(--radius)"]));
+  });
+});
+
+describe("heading classes", () => {
+  it.each(["page", "section", "statement", "group", "subgroup"])("type-%s has the size in DESIGN.md", (role) => {
+    const classes = css.match(new RegExp(`\\.type-${role} \\{\\s*@apply ([^;]+);`))![1];
+    const size = classes.match(/text-\d?xl/g)!.at(-1)!.replace("text-", "") as keyof typeof defaults.fontSize;
+    expect(tokens).toMatch(new RegExp(`^  ${role}:\\n.*\\n    fontSize: ${px(defaults.fontSize[size][0])}$`, "m"));
+  });
+
+  it("type-tech has the size in DESIGN.md", () => {
+    const size = css.match(/\.type-tech \{[^}]*font-size: ([^;]+);/)![1];
+    expect(tokens).toMatch(new RegExp(`^  tech:\\n.*\\n    fontSize: ${px(size)}$`, "m"));
   });
 });
 

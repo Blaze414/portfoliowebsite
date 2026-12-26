@@ -43,7 +43,7 @@ const FeaturedCard = ({ project, index, lead }: { project: FeaturedProject; inde
         {...project.image}
         loading="lazy"
         decoding="async"
-        className={`w-full aspect-[16/10] object-cover object-top border-b border-border md:h-full md:border-b-0 md:border-r ${
+        className={`w-full aspect-[16/10] object-cover object-left-top border-b border-border md:h-full md:border-b-0 md:border-r ${
           lead ? "" : "lg:h-auto lg:border-b lg:border-r-0"
         }`}
       />

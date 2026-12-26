@@ -180,10 +180,14 @@
 
   .type-page {
     @apply font-display text-5xl md:text-7xl font-extrabold tracking-tight;
+    /* Only takes effect on phones with large text, so long words still fit. */
+    font-size: min(3rem, 17vw);
   }
 
   .type-section {
     @apply font-display text-5xl md:text-6xl font-extrabold tracking-tight;
+    /* Only takes effect on phones with large text, so long words still fit. */
+    font-size: min(3rem, 17vw);
   }
 
   .type-statement {
@@ -206,7 +210,7 @@
   .btn-solid,
   .btn-line,
   .btn-line-sm {
-    @apply inline-flex items-center justify-center gap-2 border rounded-sm font-medium duration-200 active:scale-[0.96];
+    @apply inline-flex items-center justify-center gap-2 border rounded-sm font-medium duration-200 ease-in-out active:scale-[0.96];
     max-width: 100%;
     min-height: var(--control);
     transition-property: background-color, border-color, color, transform;
@@ -226,7 +230,7 @@
   }
 
   .btn-line-sm {
-    @apply px-4 py-2 text-sm;
+    @apply px-3 py-2 text-sm;
   }
 
   .text-link {

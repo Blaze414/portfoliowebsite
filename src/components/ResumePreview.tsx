@@ -46,7 +46,7 @@ const ResumePreview = ({ className, children }: { className: string; children: R
           }}
           className="flex h-[100dvh] max-w-4xl flex-col gap-0 p-0 sm:h-[92dvh] sm:rounded-sm [&>button]:right-2 [&>button]:top-3 [&>button]:grid [&>button]:h-11 [&>button]:w-11 [&>button]:place-items-center"
         >
-          <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-border py-3 pl-4 pr-16 sm:pl-6">
+          <header className="flex flex-wrap items-center gap-x-2 gap-y-3 border-b border-border py-3 pl-4 pr-16 sm:pl-6">
             <DialogTitle className="mr-auto font-display text-2xl font-bold">Résumé</DialogTitle>
             <DialogDescription className="sr-only">Preview of Al Zadid Yusuf's résumé</DialogDescription>
             <a href={RESUME} download className="btn-line-sm">
