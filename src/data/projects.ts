@@ -51,8 +51,8 @@ export const featuredProjects: FeaturedProject[] = [
     github: "https://github.com/Blaze414/mame-nx-reborn-MAME-2003-Plus",
     image: {
       src: mameNx,
-      alt: "MAME NX Reborn settings screen on Nintendo Switch, with the General category selected",
-      width: 1152,
+      alt: "MAME NX Reborn pause menu over Mortal Kombat, with options to resume, save or load a state, and change controls",
+      width: 1280,
       height: 720,
     },
   },
