@@ -403,3 +403,33 @@
   stroke-linecap: square;
   stroke-linejoin: miter;
 }
+
+/* Moving between pages: a short fade, and a project's screenshot grows into the one on its case study.
+   Turned on in index.html. Browsers without page transitions just open the page. */
+.shared-screenshot {
+  view-transition-name: screenshot;
+}
+
+/* Named so that it stays above the moving screenshot. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+}
+
+::view-transition-group(screenshot) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+/* The two crops differ, so fill the moving frame instead of stretching. */
+::view-transition-old(screenshot),
+::view-transition-new(screenshot) {
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}

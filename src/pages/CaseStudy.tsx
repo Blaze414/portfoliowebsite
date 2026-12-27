@@ -33,7 +33,7 @@ const CaseStudy = () => {
             <img
               {...project.image}
               sizes="(min-width: 1200px) 1152px, calc(100vw - 3rem)"
-              className="mt-8 w-full h-auto border border-border rounded-sm"
+              className="shared-screenshot mt-8 w-full h-auto border border-border rounded-sm"
             />
           )}
 

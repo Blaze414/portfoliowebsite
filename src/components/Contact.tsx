@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { IconBrandGithub, IconBrandLinkedin, IconBrandX, IconFileText, IconMail, IconWorld } from "@tabler/icons-react";
+import CopyEmail from "./CopyEmail";
 import ResumePreview from "./ResumePreview";
+
+const email = "yusufalzadid@gmail.com";
 
 const Contact = () => (
   <section id="contact" className="page-section">
@@ -27,13 +30,13 @@ const Contact = () => (
         transition={{ duration: 0.5, delay: 0.1 }}
         className="flex flex-col sm:flex-row sm:flex-wrap lg:-mx-12 items-stretch sm:items-center justify-center gap-4 mb-12"
       >
-        <a
-          href="mailto:yusufalzadid@gmail.com"
-          className="btn-solid"
-        >
-          <IconMail aria-hidden="true" />
-          <span>yusufalzadid<wbr />@gmail.com</span>
-        </a>
+        <div className="flex max-[16rem]:flex-col gap-3">
+          <a href={`mailto:${email}`} className="btn-solid flex-1">
+            <IconMail aria-hidden="true" />
+            <span>yusufalzadid<wbr />@gmail.com</span>
+          </a>
+          <CopyEmail email={email} />
+        </div>
         <a
           href="https://github.com/Blaze414"
           target="_blank"

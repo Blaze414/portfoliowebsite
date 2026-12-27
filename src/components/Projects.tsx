@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { motion } from "framer-motion";
 import { IconBrandGithub, IconExternalLink, IconFileText } from "@tabler/icons-react";
 import { caseStudies } from "@/data/caseStudies";
@@ -22,10 +23,16 @@ export const ProjectLinks = ({ project }: { project: Project }) => (
   </div>
 );
 
+/** The clicked card's screenshot grows into the one on the case study. Only one image per page may have the class. */
+const shareScreenshot = (e: MouseEvent<HTMLAnchorElement>) => {
+  document.querySelector("#projects .shared-screenshot")?.classList.remove("shared-screenshot");
+  e.currentTarget.closest("article")?.querySelector("img")?.classList.add("shared-screenshot");
+};
+
 const CaseStudyLink = ({ project }: { project: Project }) => {
   const study = caseStudies.find((c) => c.project === project.title);
   return study ? (
-    <a href={`/work/${study.slug}`} className="text-link">
+    <a href={`/work/${study.slug}`} onClick={shareScreenshot} className="text-link">
       <IconFileText aria-hidden="true" />
       Case study<span className="sr-only"> for {project.title}</span>
     </a>

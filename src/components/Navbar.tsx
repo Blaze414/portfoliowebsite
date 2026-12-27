@@ -55,7 +55,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-200 ${
+      className={`site-header fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-200 ${
         scrolled || mobileOpen
           ? "bg-background/90 backdrop-blur-xl border-border"
           : "bg-background/0 border-transparent"

@@ -29,6 +29,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://alzadidyusuf-kord.vercel.app/" />
 
+    <!-- Page transitions. Kept out of index.css, because Chromium sometimes checks for this before that file applies. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+
     <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/archivo.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/big-shoulders-display.woff2" crossorigin />
   </head>

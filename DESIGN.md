@@ -235,11 +235,12 @@ Corners are 2px everywhere, through `rounded-sm`. Borders are one hairline. The 
 
 ## Motion & Micro-interaction
 
-The name assembles once on load, then sleeps until the cursor returns. Heading rules draw in from the left and featured cards fade in one after another. Colour changes and the phone menu take 200ms. Everything respects `prefers-reduced-motion`.
+The name assembles once on load, then sleeps until the cursor returns. Heading rules draw in from the left and featured cards fade in one after another. Colour changes and the phone menu take 200ms. Pages fade into each other in 200ms, and a project's screenshot grows into its case study's in 400ms, because it travels further. Everything respects `prefers-reduced-motion`.
 
 ## Components
 
 - **Buttons:** `btn-solid` for the one main action in a group, `btn-line` for the others, `btn-line-sm` in toolbars. All have a border, so they share a height.
+- **Copy button:** copies the email address. Its icon turns into a tick and "Copied" shows above it for two seconds, or "Copy failed".
 - **Icon buttons:** `btn-icon`, a 44px square with a 20px icon.
 - **Icons:** [Tabler](https://tabler.io/icons) outline only, including logos. 16px beside text and 20px (`w-5 h-5`) alone in a button, always in the text's colour. `.tabler-icon` squares their line ends and sets the 1.5 stroke. Use one only where it says what a link does or where it goes.
 - **Screenshots:** a tiny blurred copy (`blurred` in `src/data/projects.ts`) fills the space until the real one loads. A new screenshot needs its own.

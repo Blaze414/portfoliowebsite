@@ -36,6 +36,8 @@ const staticPages = (): Plugin => ({
         "Software engineer open to roles worldwide, building web and mobile apps, IoT systems, and native software for consoles and phones.",
         description
       );
+      // The page transition waits for the screenshot it grows into.
+      swap("</head>", '  <link rel="expect" href="#main" blocking="render" />\n  </head>');
       swap('vercel.app/"', `vercel.app/work/${slug}"`);
       fs.mkdirSync(path.join(dir!, "work", slug), { recursive: true });
       fs.writeFileSync(path.join(dir!, "work", slug, "index.html"), fill(html, `/work/${slug}`));
