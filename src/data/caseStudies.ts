@@ -228,4 +228,56 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "bbtube",
+    project: "bbtube",
+    tagline: "Playing YouTube on a phone from 2010",
+    description:
+      "How I built a native YouTube app for the BlackBerry Bold 9780, and got the phone to report its own bugs when I had no emulator.",
+    sections: [
+      {
+        title: "The problem",
+        paragraphs: [
+          "The BlackBerry Bold 9780 came out in 2010, and it can't decode the video YouTube serves today. When I sent it a normal 360p file, it played the sound and said the video format wasn't supported.",
+          "BlackBerry's compiler and libraries are also closed, and I wanted to build the app with open-source tools.",
+        ],
+      },
+      {
+        title: "What I built",
+        paragraphs: [
+          "An app for the phone, written in Java, and a Python server that runs on a Mac. The server searches YouTube through Invidious, an open-source front end, and converts each video to a format the phone can play. The app installs over Wi-Fi from the phone's own browser.",
+          "I drew every screen by hand to look like BlackBerry's own apps. You search by typing, and skip through a video with the trackpad.",
+        ],
+      },
+      {
+        title: "The key decision",
+        paragraphs: [
+          "The phone does as little as possible. The Mac converts the video, lowers loud audio that made the speaker crackle, and even draws the length labels on thumbnails, because the phone's smallest font was too big for them.",
+          "The cost is that the app only works on the same network as the Mac, and the first play of a video waits for the conversion. It starts when you open the video's page, so it's often done by the time you press play.",
+        ],
+      },
+      {
+        title: "The hardest part",
+        paragraphs: [
+          "I had no emulator for this phone, and it hid its errors. A failed button press or connection looked the same as nothing happening. So I made the app send its errors and key presses to the Mac, and checked the screens with screenshots taken over USB.",
+          "That explained a bug where the trackpad stopped scrolling. I had told the app to ignore letter keys, but the trackpad reports its movements as key codes 1, 2, 5 and 6, and my filter was dropping those too. The same log showed that this phone treats Delete as a move to the right, which was skipping videos forward.",
+        ],
+        links: [{ text: "Read all the problems and fixes", href: "https://github.com/Blaze414/bbtube/blob/main/docs/CHALLENGES.md" }],
+      },
+      {
+        title: "The result",
+        paragraphs: [
+          "My Bold 9780 now searches, plays, pauses and skips through YouTube videos over Wi-Fi, without a carrier data plan.",
+          "I later built Barry Desktop, a Mac app for the same phone, on the USB tools I used for those screenshots.",
+        ],
+        links: [{ text: "See Barry Desktop", href: "https://github.com/Blaze414/barry-desktop" }],
+      },
+      {
+        title: "What's still open",
+        paragraphs: [
+          "I've only tested it on one phone. The server has no login, so it should stay on a home network.",
+        ],
+      },
+    ],
+  },
 ];
