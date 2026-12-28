@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { useParams } from "react-router-dom";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import PageShell from "@/components/PageShell";
-import { ProjectLinks } from "@/components/Projects";
+import { ProjectLinks } from "@/components/ProjectLinks";
 import { caseStudies } from "@/data/caseStudies";
 import { allProjects } from "@/data/projects";
 import NotFound from "./NotFound";

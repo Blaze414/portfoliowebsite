@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import ThemeToggle from "./ThemeToggle";
-import { Magnetic } from "./ui/magnetic";
 
 const navItems = [
   { label: "Projects", href: "#projects" },
@@ -12,6 +11,9 @@ const navItems = [
   { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
+
+/** In page order. The shelf holds projects too, but comes after About. */
+const sections = ["#projects", "#about", "#more-projects", "#skills", "#certifications", "#contact"];
 
 const Navbar = () => {
   const { pathname } = useLocation();
@@ -29,9 +31,8 @@ const Navbar = () => {
       // The last section can be too short to reach the reading line on tall screens.
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       const line = atBottom ? Infinity : window.innerHeight * 0.4;
-      setActive(
-        navItems.filter(({ href }) => document.querySelector(href)!.getBoundingClientRect().top <= line).at(-1)?.href
-      );
+      const section = sections.filter((id) => document.querySelector(id)!.getBoundingClientRect().top <= line).at(-1);
+      setActive(section === "#more-projects" ? "#projects" : section);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -57,13 +58,13 @@ const Navbar = () => {
     <header
       className={`site-header fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? "bg-background/90 backdrop-blur-xl border-border"
+          ? "bg-background border-border"
           : "bg-background/0 border-transparent"
       }`}
     >
       <div className="page-gutter">
       <div className="page-column h-16 flex items-center justify-between">
-        <a href={homePrefix || "#"} className="inline-flex items-center min-h-11 font-display text-2xl font-extrabold tracking-tight text-foreground">
+        <a href={homePrefix || "#"} className="inline-flex items-center min-h-11 font-display text-xl max-[16rem]:text-sm font-semibold text-foreground">
           Al Zadid Yusuf
         </a>
 
@@ -80,13 +81,12 @@ const Navbar = () => {
               {active === item.href && (
                 <motion.span
                   layoutId="nav-active"
-                  transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                  transition={{ duration: 0.2 }}
                   className="absolute inset-x-2 bottom-1.5 h-0.5 bg-primary"
                 />
               )}
             </a>
           ))}
-          <Magnetic range={70} intensity={0.3}>
             <a
               href="https://github.com/Blaze414"
               target="_blank"
@@ -95,7 +95,6 @@ const Navbar = () => {
             >
               GitHub
             </a>
-          </Magnetic>
           <ThemeToggle />
         </nav>
 
@@ -121,12 +120,12 @@ const Navbar = () => {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
             id="mobile-menu"
-            className="md:hidden overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl"
+            className="md:hidden border-t border-border bg-background"
           >
             <nav aria-label="Main" className="flex flex-col gap-1 page-gutter py-4">
               {navItems.map((item) => (

@@ -1,7 +1,4 @@
-import { motion } from "framer-motion";
-import { IconExternalLink } from "@tabler/icons-react";
 import SectionHeading from "./SectionHeading";
-import { Spotlight } from "./ui/spotlight";
 
 interface Certification {
   name: string;
@@ -21,49 +18,25 @@ const certifications: Certification[] = [
   { name: "Salesforce Essential Training", issuer: "LinkedIn", link: "https://www.linkedin.com/learning/certificates/344f8123c04544a4aa4ee4fb231d9debb0c0b2713b938d0b6a5a9bdb00e17f00?trk=flagship-lil_details_mobile_certification" },
 ];
 
-const CertCard = ({ cert }: { cert: Certification }) => {
-  const inner = (
-    <>
-      <Spotlight size={160} />
-      <div className="relative z-10 flex-1 min-w-0">
-        <p className="font-semibold text-foreground leading-snug">
-          {cert.name}
-        </p>
-        <p className="text-sm text-muted-foreground mt-1">{cert.issuer}</p>
-      </div>
-      <IconExternalLink aria-hidden="true" className="relative z-10 shrink-0 mt-1 text-muted-foreground group-hover:text-primary transition-colors duration-200" />
-    </>
-  );
-
-  const cls = "group relative overflow-hidden h-full flex items-start gap-3 p-4 max-[16rem]:gap-1 max-[16rem]:px-2 spec-card hover:border-primary/60 transition-colors duration-200";
-
-  return cert.link ? (
-    <a href={cert.link} target="_blank" rel="noopener noreferrer" className={cls}>
-      {inner}
-    </a>
-  ) : (
-    <div className={cls}>{inner}</div>
-  );
-};
-
 const Certifications = () => (
   <section id="certifications" className="page-section">
     <div className="page-column">
       <SectionHeading>Credentials</SectionHeading>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {certifications.map((cert, i) => (
-          <motion.div
-            key={cert.name}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.04 }}
-          >
-            <CertCard cert={cert} />
-          </motion.div>
+      <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+        {certifications.map(({ name, issuer, link }) => (
+          <li key={name}>
+            {link ? (
+              <a href={link} target="_blank" rel="noopener noreferrer" className="text-link text-base">
+                {name}
+              </a>
+            ) : (
+              <p className="font-semibold text-foreground">{name}</p>
+            )}
+            <p className="text-sm text-muted-foreground">{issuer}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 );

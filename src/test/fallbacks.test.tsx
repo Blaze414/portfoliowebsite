@@ -8,7 +8,6 @@ const broken = vi.hoisted(() => () => {
   throw new Error("broken on purpose");
 });
 vi.mock("@/components/ResumeViewer", () => ({ default: broken }));
-vi.mock("@/components/CustomCursor.tsx", () => ({ default: broken }));
 vi.mock("@/pages/Index.tsx", () => ({ default: broken }));
 
 afterEach(() => vi.restoreAllMocks());
@@ -25,10 +24,4 @@ it("shows a message instead of a blank page", () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   render(<App />, { wrapper: MemoryRouter });
   expect(screen.getByText("This page didn't load")).toBeInTheDocument();
-});
-
-it("shows the page when only the decoration breaks", () => {
-  vi.spyOn(console, "error").mockImplementation(() => {});
-  render(<MemoryRouter initialEntries={["/work/ps5-themes"]}><App /></MemoryRouter>);
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("PS5 Themes");
 });

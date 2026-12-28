@@ -4,126 +4,116 @@
 
 /* Latin subsets from Google Fonts, SIL Open Font License. */
 @font-face {
-  font-family: 'Archivo';
-  font-weight: 400 700;
+  font-family: 'SUSE';
+  font-weight: 100 800;
   font-display: swap;
-  src: url('./assets/fonts/archivo.woff2') format('woff2');
+  src: url('./assets/fonts/suse.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Big Shoulders Display';
-  font-weight: 700 800;
+  font-family: 'SUSE Mono';
+  font-weight: 100 800;
   font-display: swap;
-  src: url('./assets/fonts/big-shoulders-display.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-weight: 400 500;
-  font-display: swap;
-  src: url('./assets/fonts/jetbrains-mono.woff2') format('woff2');
+  src: url('./assets/fonts/suse-mono.woff2') format('woff2');
 }
 
 @layer base {
   :root {
-    /* Light — warm graph-paper cream, ink navy, signal orange */
-    --background: 42 38% 95%;
-    --foreground: 213 45% 11%;
+    /* Light: console-shell grey, slate ink, trigger red */
+    --background: 90 8% 85%;
+    --foreground: 202 16% 14%;
 
-    --card: 42 30% 97%;
-    --card-foreground: 213 45% 11%;
+    --card: 84 11% 91%;
+    --card-foreground: 202 16% 14%;
 
-    --popover: 42 30% 97%;
-    --popover-foreground: 213 45% 11%;
+    --popover: 84 11% 91%;
+    --popover-foreground: 202 16% 14%;
 
-    --primary: 16 100% 38%;
-    --primary-foreground: 42 38% 97%;
+    --primary: 8 76% 37%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 42 18% 89%;
-    --secondary-foreground: 213 20% 25%;
+    --secondary: 90 6% 79%;
+    --secondary-foreground: 202 16% 20%;
 
-    --muted: 42 18% 90%;
-    --muted-foreground: 213 12% 38%;
+    --muted: 90 6% 80%;
+    --muted-foreground: 204 10% 31%;
 
-    --accent: 16 100% 38%;
-    --accent-foreground: 42 38% 97%;
+    --accent: 8 76% 37%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 70% 45%;
+    --destructive: 0 70% 38%;
     --destructive-foreground: 42 38% 97%;
 
-    --border: 213 15% 76%;
-    --input: 213 15% 76%;
-    --ring: 16 100% 38%;
+    --border: 100 4% 68%;
+    --input: 100 4% 68%;
+    --ring: 8 76% 37%;
 
-    --radius: 0.125rem;
+    --radius: 0.625rem;
 
     /* Layout. DESIGN.md holds the same values, and src/test/design.test.ts compares them. */
     --gutter: 1.5rem;
     --section: 4rem;
-    --column: 72rem;
+    --column: 82rem;
     --control: 2.75rem;
 
-    /* Extended: blueprint tracing + spec accents */
-    --trace: 205 70% 40%;
-    --grid-line: 213 20% 60%;
-    --signal: 16 100% 38%;
-    --slate-gray: 213 12% 38%;
-    --dark-slate: 213 12% 65%;
+    /* The machine drawings and the closing band. */
+    --shell: 200 12% 15%;
+    --shell-part: 206 10% 26%;
+    --shell-edge: 200 6% 58%;
+    --shell-accent: 8 76% 37%;
+    --band: 203 25% 10%;
 
-    --sidebar-background: 42 30% 96%;
-    --sidebar-foreground: 213 20% 25%;
-    --sidebar-primary: 16 100% 38%;
-    --sidebar-primary-foreground: 42 38% 97%;
-    --sidebar-accent: 42 18% 89%;
-    --sidebar-accent-foreground: 213 20% 25%;
-    --sidebar-border: 213 15% 76%;
-    --sidebar-ring: 16 100% 38%;
+
+    --sidebar-background: 84 11% 91%;
+    --sidebar-foreground: 202 16% 14%;
+    --sidebar-primary: 8 76% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 90 6% 79%;
+    --sidebar-accent-foreground: 202 16% 20%;
+    --sidebar-border: 100 4% 68%;
+    --sidebar-ring: 8 76% 37%;
   }
 
   .dark {
-    /* Dark — deep blueprint navy, pale cyan ink, same signal orange */
-    --background: 215 48% 8%;
-    --foreground: 200 25% 93%;
+    /* Dark: the same slate as the machines, with a lighter red */
+    --background: 203 19% 13%;
+    --foreground: 80 15% 92%;
 
-    --card: 215 42% 11%;
-    --card-foreground: 200 25% 93%;
+    --card: 205 18% 18%;
+    --card-foreground: 80 15% 92%;
 
-    --popover: 215 42% 11%;
-    --popover-foreground: 200 25% 93%;
+    --popover: 205 18% 18%;
+    --popover-foreground: 80 15% 92%;
 
-    --primary: 16 100% 55%;
-    --primary-foreground: 215 48% 8%;
+    --primary: 10 100% 73%;
+    --primary-foreground: 203 19% 13%;
 
-    --secondary: 213 30% 17%;
-    --secondary-foreground: 200 20% 85%;
+    --secondary: 203 14% 24%;
+    --secondary-foreground: 80 12% 86%;
 
-    --muted: 213 30% 15%;
-    --muted-foreground: 205 15% 62%;
+    --muted: 203 14% 22%;
+    --muted-foreground: 189 8% 69%;
 
-    --accent: 16 100% 55%;
-    --accent-foreground: 215 48% 8%;
+    --accent: 10 100% 73%;
+    --accent-foreground: 203 19% 13%;
 
-    --destructive: 0 70% 65%;
+    --destructive: 0 80% 74%;
     --destructive-foreground: 215 48% 8%;
 
-    --border: 205 30% 24%;
-    --input: 205 30% 24%;
-    --ring: 16 100% 55%;
+    --border: 203 11% 32%;
+    --input: 203 11% 32%;
+    --shell: 203 22% 6%;
 
-    --trace: 195 90% 62%;
-    --grid-line: 205 30% 24%;
-    --signal: 16 100% 55%;
-    --slate-gray: 205 15% 62%;
-    --dark-slate: 205 20% 28%;
+    --ring: 10 100% 73%;
 
-    --sidebar-background: 215 45% 7%;
-    --sidebar-foreground: 200 20% 85%;
-    --sidebar-primary: 16 100% 55%;
-    --sidebar-primary-foreground: 215 48% 8%;
-    --sidebar-accent: 213 30% 15%;
-    --sidebar-accent-foreground: 200 20% 85%;
-    --sidebar-border: 205 30% 20%;
-    --sidebar-ring: 16 100% 55%;
+    --sidebar-background: 205 18% 18%;
+    --sidebar-foreground: 80 15% 92%;
+    --sidebar-primary: 10 100% 73%;
+    --sidebar-primary-foreground: 203 19% 13%;
+    --sidebar-accent: 203 14% 24%;
+    --sidebar-accent-foreground: 80 12% 86%;
+    --sidebar-border: 203 11% 32%;
+    --sidebar-ring: 10 100% 73%;
   }
 }
 
@@ -144,12 +134,12 @@
   /* For visitors who ask their device for more contrast. */
   @media (prefers-contrast: more) {
     :root {
-      --border: 213 20% 40%;
-      --muted-foreground: 213 30% 22%;
+      --border: 202 10% 36%;
+      --muted-foreground: 202 16% 20%;
     }
     .dark {
-      --border: 205 20% 60%;
-      --muted-foreground: 200 20% 82%;
+      --border: 203 10% 62%;
+      --muted-foreground: 189 10% 84%;
     }
   }
 
@@ -172,12 +162,8 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+    font-family: 'SUSE', system-ui, -apple-system, sans-serif;
     overflow-wrap: anywhere;
-    background-image:
-      linear-gradient(hsl(var(--grid-line) / 0.14) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--grid-line) / 0.14) 1px, transparent 1px);
-    background-size: 32px 32px;
   }
 
   /* Keyboard focus never lands under the fixed header. */
@@ -228,50 +214,54 @@
   }
 
   .type-page {
-    @apply font-display text-5xl md:text-7xl font-extrabold tracking-tight;
-    /* Only takes effect on phones with large text, so long words still fit. */
-    font-size: min(3rem, 17vw);
+    @apply font-display text-4xl md:text-7xl font-semibold tracking-display leading-none;
   }
 
   .type-section {
-    @apply font-display text-5xl md:text-6xl font-extrabold tracking-tight;
-    /* Only takes effect on phones with large text, so long words still fit. */
-    font-size: min(3rem, 17vw);
+    @apply font-display text-4xl md:text-5xl font-semibold tracking-display leading-none;
+  }
+
+  /* Only takes effect on phones with large text, so long words still fit. */
+  @media (max-width: 47.99rem) {
+    .type-page,
+    .type-section {
+      font-size: min(2.25rem, 13vw);
+    }
   }
 
   .type-statement {
-    @apply font-display text-4xl md:text-5xl font-bold leading-none tracking-tight;
+    @apply font-display text-xl md:text-2xl font-semibold leading-tight tracking-tight;
   }
 
   .type-group {
-    @apply font-display text-3xl font-bold tracking-tight;
+    @apply font-display text-2xl font-semibold leading-tight tracking-tight;
   }
 
   .type-subgroup {
-    @apply font-display text-2xl font-bold tracking-tight;
+    @apply font-display text-xl font-semibold leading-tight tracking-tight;
   }
 
   .type-tech {
-    @apply font-mono leading-relaxed text-muted-foreground;
-    font-size: 0.8125rem;
+    @apply leading-relaxed text-muted-foreground;
+    font-size: 0.875rem;
   }
 
   .btn-solid,
   .btn-line,
   .btn-line-sm {
-    @apply inline-flex items-center justify-center gap-2 border rounded-sm font-medium duration-200 ease-in-out active:scale-[0.96];
+    @apply inline-flex items-center justify-center gap-2 border-2 rounded-sm font-semibold duration-200 ease-in-out active:scale-[0.96];
     max-width: 100%;
     min-height: var(--control);
     transition-property: background-color, border-color, color, transform;
   }
 
   .btn-solid {
-    @apply px-6 max-[16rem]:px-2 py-3 border-foreground bg-foreground text-background hover:border-primary hover:bg-primary hover:text-primary-foreground;
+    @apply px-6 max-[16rem]:px-2 py-3 border-primary bg-primary text-primary-foreground hover:border-foreground hover:bg-foreground hover:text-background;
   }
 
   .btn-line,
   .btn-line-sm {
-    @apply border-border text-foreground hover:border-primary hover:text-primary;
+    @apply border-foreground text-foreground hover:border-primary hover:text-primary;
   }
 
   .btn-line {
@@ -290,46 +280,284 @@
 
   .text-link {
     /* The padding widens the touch target, and the margin keeps the text where it was. */
-    @apply -mx-2 px-2 inline-flex items-center gap-2 text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200;
+    @apply -mx-2 px-2 inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-muted-foreground underline-offset-4 hover:text-primary hover:decoration-primary transition-colors duration-200;
     min-height: var(--control);
   }
 }
 
 @layer utilities {
-  /* Crosshair registration mark, the page's one recurring signature glyph */
-  .crosshair {
-    position: relative;
-    width: 10px;
-    height: 10px;
-  }
-  .crosshair::before,
-  .crosshair::after {
-    content: "";
-    position: absolute;
-    background: hsl(var(--primary) / 0.65);
-  }
-  .crosshair::before {
-    left: 50%;
-    top: 0;
-    width: 1px;
-    height: 100%;
-    transform: translateX(-50%);
-  }
-  .crosshair::after {
-    top: 50%;
-    left: 0;
-    height: 1px;
-    width: 100%;
-    transform: translateY(-50%);
-  }
-
-  .spec-card {
-    @apply relative border border-border bg-card rounded-sm;
-  }
-
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+
+  /* The dark strip that closes every page. Use it with the `dark` class, which sets its colours. */
+  .band {
+    @apply text-foreground;
+    background: hsl(var(--band));
+  }
+}
+
+/* A project on the shelf. */
+.cartridge {
+  @apply rounded-sm border border-border bg-card transition-colors duration-200;
+}
+
+.cartridge:is(:hover, [open]) {
+  border-color: hsl(var(--foreground));
+}
+
+.cartridge > summary {
+  @apply flex cursor-pointer list-none items-start gap-3 p-4 max-[16rem]:gap-1 max-[16rem]:p-2;
+}
+
+.cartridge > summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.cartridge > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The hero's machines. The picker sits between each drawing and its caption, so the panels span its row.
+   The drawings keep their own corners and colours, listed in DESIGN.md. */
+.machines {
+  --stage: clamp(15rem, min(36vw, 50svh), 30rem);
+  display: grid;
+  grid-template: var(--stage) auto auto / minmax(0, 1fr);
+  row-gap: 1rem;
+}
+
+.machine-picker {
+  @apply relative z-10 flex flex-wrap gap-2;
+  grid-area: 2 / 1;
+}
+
+.machine-tab {
+  @apply grid grow sm:basis-0 justify-items-center gap-1 rounded-sm border-2 border-border px-1 py-2 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground;
+  min-width: var(--control);
+}
+
+.machine-tab[data-state="active"] {
+  @apply border-foreground bg-foreground text-background;
+}
+
+.machine-panel {
+  display: grid;
+  grid-area: 1 / 1 / 4;
+  grid-template: subgrid / minmax(0, 1fr);
+  min-width: 0;
+}
+
+.machine-panel:focus-visible {
+  outline-offset: 8px;
+}
+
+.machine-panel[data-state="inactive"] {
+  visibility: hidden;
+}
+
+.machine-stage {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  min-height: 0;
+}
+
+.machine-caption {
+  grid-row: 3;
+}
+
+.machine {
+  max-width: 100%;
+  filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.22));
+}
+
+.machine img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.machine-case {
+  position: relative;
+  background: hsl(var(--shell));
+}
+
+.machine-tv {
+  width: calc(var(--stage) * 1.55);
+}
+
+.machine-tv .machine-case {
+  padding: 10px 10px 16px;
+  border-radius: 10px;
+}
+
+.machine-tv::after {
+  content: "";
+  display: block;
+  width: 34%;
+  height: 24px;
+  margin: auto;
+  background: hsl(var(--shell-part));
+  clip-path: polygon(38% 0, 62% 0, 66% 70%, 100% 70%, 100% 100%, 0 100%, 0 70%, 34% 70%);
+}
+
+.machine-laptop {
+  width: calc(var(--stage) * 1.45);
+  padding-inline: 4%;
+}
+
+.machine-laptop .machine-case {
+  padding: 12px;
+  border-radius: 14px 14px 0 0;
+}
+
+.machine-laptop::after {
+  content: "";
+  display: block;
+  height: 14px;
+  margin-inline: -4%;
+  background: hsl(var(--shell-part));
+  border-radius: 2px 2px 14px 14px;
+}
+
+.machine-handheld {
+  display: grid;
+  grid-template-columns: 13% 1fr 13%;
+  width: calc(var(--stage) * 1.7);
+}
+
+.machine-handheld .machine-case {
+  padding: 2%;
+}
+
+/* A stick and four buttons on each side, mirrored. */
+.machine-handheld > i {
+  --stick: 20%;
+  --buttons: 56%;
+  position: relative;
+  background: hsl(var(--shell-part));
+  border-radius: 40px 0 0 40px;
+}
+
+.machine-handheld > i:last-child {
+  --stick: 56%;
+  --buttons: 20%;
+  background: hsl(var(--shell-accent));
+  border-radius: 0 40px 40px 0;
+}
+
+.machine-handheld > i::before,
+.machine-handheld > i::after {
+  content: "";
+  position: absolute;
+  left: 27%;
+  width: 46%;
+  aspect-ratio: 1;
+}
+
+.machine-handheld > i::before {
+  top: var(--stick);
+  border-radius: 50%;
+  background: hsl(var(--shell));
+  box-shadow: inset 0 0 0 5px rgb(0 0 0 / 0.25), inset 0 0 0 7px rgb(255 255 255 / 0.12);
+}
+
+.machine-handheld > i::after {
+  --dot: hsl(var(--shell)) 0 14%, transparent 15%;
+  top: var(--buttons);
+  background:
+    radial-gradient(circle at 50% 14%, var(--dot)),
+    radial-gradient(circle at 50% 86%, var(--dot)),
+    radial-gradient(circle at 14% 50%, var(--dot)),
+    radial-gradient(circle at 86% 50%, var(--dot));
+}
+
+.machine-phone {
+  height: var(--stage);
+  aspect-ratio: 0.462;
+}
+
+.machine-phone .machine-case {
+  height: 100%;
+  padding: 7px;
+  border-radius: 28px;
+}
+
+.machine-phone img {
+  height: 100%;
+  object-fit: cover;
+  border-radius: 21px;
+}
+
+.machine-keyboard-phone {
+  container-type: inline-size;
+  width: calc(var(--stage) * 0.66);
+}
+
+.machine-keyboard-phone .machine-case {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  padding: 11cqw 7cqw 9cqw;
+  border-radius: 11cqw;
+  box-shadow: inset 0 0 0 2px hsl(var(--shell-edge));
+}
+
+.machine-keyboard-phone img {
+  border-radius: 3px;
+}
+
+.machine-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2%;
+}
+
+.machine-buttons i {
+  flex: 1;
+  height: 6cqw;
+  border-radius: 1.5cqw;
+  background: hsl(var(--shell-part));
+}
+
+.machine-buttons i:nth-child(3) {
+  flex: 0 0 9cqw;
+  height: 9cqw;
+  border-radius: 2cqw;
+  box-shadow: inset 0 0 0 2px hsl(var(--shell-edge));
+}
+
+.machine-keys {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px 2px;
+}
+
+.machine-keys i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.8;
+  border-radius: 1cqw 1cqw 2.5cqw 2.5cqw;
+  background: linear-gradient(hsl(var(--shell-part)), hsl(204 12% 20%));
+  color: #eceee8;
+  font: 600 4.2cqw/1 "SUSE", sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .machine {
+    transition: opacity 200ms ease-out, transform 400ms cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+
+  .machine-panel[data-state="inactive"] .machine {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+}
+
+[role="dialog"] div:is(.pdf-shell, .pdf-wrapper) {
+  background: hsl(var(--secondary));
 }
 
 /* Résumé preview toolbar. The viewer adds its own styles later, so these selectors are more specific. */
@@ -395,13 +623,11 @@
   }
 }
 
-/* Square ends and corners, to match the hairlines and boxes. Outside the layers, because Tailwind drops
+/* Round ends and corners, to match the buttons and machines. Outside the layers, because Tailwind drops
    layered classes that only a package uses. :where() lets a size class on an icon win. */
 :where(.tabler-icon) {
   @apply w-4 h-4 shrink-0;
-  stroke-width: 1.5;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  stroke-width: 1.75;
 }
 
 /* Moving between pages: a short fade, and a project's screenshot grows into the one on its case study.

@@ -1,110 +1,75 @@
-import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
+
+const experience = [
+  {
+    title: "Software Engineer Intern",
+    place: "RTOLogic",
+    dates: "May – Aug 2026",
+    detail: "Tested RTO Radar and reported 300+ bugs, developed a knowledge base and blog, wrote client guides",
+  },
+  {
+    title: "Research Assistant Intern",
+    place: "Haemograph Pty",
+    dates: "May – Sep 2024",
+    detail: "Flutter mobile app, AWS Lambda, DynamoDB, Agile sprints",
+  },
+  {
+    title: "Junior IT All Rounder Intern",
+    place: "AAKonsult Pty",
+    dates: "Feb – May 2024",
+    detail: "Web apps, AWS (EC2, S3), CI/CD pipelines",
+  },
+];
+
+const education = [
+  { title: "Professional Year in Engineering", place: "Engineers Australia", dates: "Aug 2025 – Aug 2026" },
+  { title: "B.Eng (Honours), Software", place: "Swinburne University of Technology", dates: "2021 – 2024" },
+];
+
+const Entries = ({ heading, entries }: { heading: string; entries: { title: string; place: string; dates: string; detail?: string }[] }) => (
+  <div>
+    <h3 className="type-subgroup mb-4">{heading}</h3>
+    <ul className="space-y-6">
+      {entries.map(({ title, place, dates, detail }) => (
+        <li key={title} className="grid sm:grid-cols-[10rem_minmax(0,1fr)] gap-x-6 gap-y-1">
+          <p className="text-muted-foreground tabular">{dates}</p>
+          <div>
+            <p className="font-semibold text-foreground">{title}</p>
+            <p className="text-muted-foreground">{place}</p>
+            {detail && <p className="text-muted-foreground mt-1 text-pretty">{detail}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 const About = () => (
   <section id="about" className="page-section">
     <div className="page-column">
       <SectionHeading>Background</SectionHeading>
 
-      <div className="grid md:grid-cols-2 gap-12 md:gap-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="max-w-measure space-y-4"
-        >
-          <p className="text-muted-foreground leading-relaxed">
-            I'm a software engineer with a Bachelor of
-            Engineering (Honours) in Software from Swinburne University of Technology.
-            I love building real products end-to-end — from frontend interfaces and
-            mobile apps to backend APIs, cloud services, and IoT systems.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            My experience spans Next.js, TypeScript, Python, Flutter, and AWS. I've
-            integrated AI tools like Gemini and OpenAI into practical, user-focused
-            applications and worked on embedded IoT systems with ESP32 and MQTT.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            Outside of that I work close to the hardware: a PS5 theme plugin, arcade
-            emulators for Nintendo Switch, a Linux port for the Xiaomi 12 Pro, and new
-            apps for BlackBerry and Windows phones.
-          </p>
-          <p className="text-muted-foreground leading-relaxed">
-            I thrive in fast-moving teams where communication, problem-solving, and
-            independent execution matter. I'm driven by curiosity and the excitement
-            of turning ideas into functioning products.
-          </p>
-        </motion.div>
+      <div className="grid lg:grid-cols-[7fr_5fr] gap-12 lg:gap-16">
+        <div className="space-y-10">
+          <Entries heading="Experience" entries={experience} />
+          <Entries heading="Education" entries={education} />
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="space-y-8"
-        >
-          <div>
-            <h3 className="type-subgroup mb-4">Experience</h3>
-            <div className="space-y-4">
-              <div className="border-l-2 border-border pl-4">
-                <p className="font-semibold text-foreground">
-                  Software Engineer Intern
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  RTOLogic · May – Aug 2026
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Tested RTO Radar and reported 300+ bugs, developed a knowledge base and blog, wrote client guides
-                </p>
-              </div>
-              <div className="border-l-2 border-border pl-4">
-                <p className="font-semibold text-foreground">
-                  Research Assistant Intern
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Haemograph Pty · May – Sep 2024
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Flutter mobile app, AWS Lambda, DynamoDB, Agile sprints
-                </p>
-              </div>
-              <div className="border-l-2 border-border pl-4">
-                <p className="font-semibold text-foreground">
-                  Junior IT All Rounder Intern
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  AAKonsult Pty · Feb – May 2024
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Web apps, AWS (EC2, S3), CI/CD pipelines
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="type-subgroup mb-4">Education</h3>
-            <div className="space-y-4">
-            <div className="border-l-2 border-border pl-4">
-              <p className="font-semibold text-foreground">
-                Professional Year in Engineering
-              </p>
-              <p className="text-sm text-muted-foreground mt-1">
-                Engineers Australia · Aug 2025 – Aug 2026
-              </p>
-            </div>
-            <div className="border-l-2 border-border pl-4">
-              <p className="font-semibold text-foreground">
-                B.Eng (Honours) — Software
-              </p>
-              <p className="text-sm text-muted-foreground mt-1">
-                Swinburne University of Technology · 2021 – 2024
-              </p>
-            </div>
-            </div>
-          </div>
-        </motion.div>
+        <div className="max-w-measure space-y-4 text-muted-foreground leading-relaxed text-pretty">
+          <p>
+            I studied software engineering at Swinburne University of Technology. I've built web frontends,
+            mobile apps, backend APIs, cloud services and IoT systems.
+          </p>
+          <p>
+            I work with Next.js, TypeScript, Python, Flutter and AWS. I've also added Gemini and OpenAI to
+            applications, and built embedded IoT systems with ESP32 and MQTT.
+          </p>
+          <p>
+            Outside of that I work close to the hardware: a PS5 theme plugin, arcade emulators for
+            Nintendo Switch, a Linux port for the Xiaomi 12 Pro, and new apps for BlackBerry and
+            Windows phones.
+          </p>
+        </div>
       </div>
     </div>
   </section>

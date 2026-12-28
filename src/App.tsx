@@ -5,9 +5,6 @@ import { ErrorBoundary } from "react-error-boundary";
 import Index from "./pages/Index.tsx";
 import CaseStudy from "./pages/CaseStudy.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import CustomCursor from "./components/CustomCursor.tsx";
-import ScrollRuler from "./components/ScrollRuler.tsx";
-import TabTitleSwap from "./components/TabTitleSwap.tsx";
 
 /** Shown instead of a blank page if one fails to draw. */
 const pageFailed = (
@@ -23,14 +20,8 @@ const pageFailed = (
 );
 
 const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+  <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
     <MotionConfig reducedMotion="user">
-      {/* Decoration, so the page carries on without it. */}
-      <ErrorBoundary fallback={null}>
-        <CustomCursor />
-        <ScrollRuler />
-        <TabTitleSwap />
-      </ErrorBoundary>
       <ErrorBoundary fallback={pageFailed}>
         <Routes>
           <Route path="/" element={<Index />} />

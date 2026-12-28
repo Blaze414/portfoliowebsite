@@ -1,6 +1,5 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { motion } from "framer-motion";
 
 const NotFound = () => {
   const location = useLocation();
@@ -11,11 +10,7 @@ const NotFound = () => {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center page-gutter text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
+      <div>
         <h1 className="type-page">
           404
         </h1>
@@ -31,7 +26,7 @@ const NotFound = () => {
         >
           Back to home
         </a>
-      </motion.div>
+      </div>
     </main>
   );
 };

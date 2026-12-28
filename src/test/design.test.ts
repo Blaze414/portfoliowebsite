@@ -46,14 +46,13 @@ describe("DESIGN.md matches the live styles", () => {
   });
 
   it("has the same sizes", () => {
-    const { gutter, column, control, section, grid, "section-compact": compact } = group("spacing");
-    expect({ gutter, column, control, compact, section, grid }).toEqual({
+    const { gutter, column, control, section, "section-compact": compact } = group("spacing");
+    expect({ gutter, column, control, compact, section }).toEqual({
       gutter: px(cssVar("gutter")),
       column: px(cssVar("column")),
       control: px(cssVar("control")),
       compact: px(cssVar("section")),
       section: px(cssVar("section", css.slice(css.indexOf("@media (min-width: 48rem)")))),
-      grid: css.match(/background-size: (\S+)/)![1],
     });
     expect(group("rounded").sm).toBe(px(cssVar("radius")));
     expect(new Set(Object.values(tailwind.theme.extend.borderRadius))).toEqual(new Set(["var(--radius)"]));

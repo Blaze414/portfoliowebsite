@@ -1,43 +1,28 @@
-import ParticleName from "./ParticleName";
+import Machines from "./Machines";
 import ResumePreview from "./ResumePreview";
-import { Magnetic } from "./ui/magnetic";
 
 const Hero = () => (
-  <section className="relative min-h-[100svh] flex flex-col justify-center page-gutter pt-24 pb-16 overflow-hidden">
-    <div className="page-column">
-      <ParticleName />
+  <section className="page-gutter pt-24 pb-12">
+    <div className="page-column grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-16 gap-y-10 items-center">
+      <div>
+        <h1 className="type-page">Al Zadid Yusuf</h1>
+        <p className="type-statement mt-4 mb-4 text-balance">
+          Software engineer, <span className="inline-block text-primary">open to roles worldwide</span>
+        </p>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-xl mb-8 text-pretty">
+          I build web and mobile apps, IoT systems, and native software for
+          game consoles and phones other people have given up on.
+        </p>
 
-      <p className="type-statement mb-6">
-        Software engineer, <span className="text-primary">open to roles worldwide</span>
-      </p>
-      <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl mb-10 text-pretty">
-        I build web and mobile apps, IoT systems, and native software for
-        game consoles and phones other people have given up on.
-      </p>
-
-      <div className="flex items-center gap-x-6 gap-y-4 flex-wrap">
-        <Magnetic range={100} intensity={0.25}>
-          <a
-            href="#projects"
-            className="btn-solid"
-          >
-            View projects
-          </a>
-        </Magnetic>
-        <Magnetic range={100} intensity={0.25}>
-          <a
-            href="#contact"
-            className="btn-line"
-          >
-            Get in touch
-          </a>
-        </Magnetic>
-        <ResumePreview
-          className="text-link text-base"
-        >
-          Résumé (PDF)
-        </ResumePreview>
+        <div className="flex items-center gap-x-3 gap-y-3 flex-wrap">
+            <ResumePreview className="btn-solid">View résumé</ResumePreview>
+            <a href="#contact" className="btn-line">
+              Get in touch
+            </a>
+        </div>
       </div>
+
+      <Machines />
     </div>
   </section>
 );

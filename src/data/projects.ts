@@ -1,6 +1,8 @@
 import bbtube from "@/assets/projects/bbtube.webp";
+import bbtubeScreen from "@/assets/projects/bbtube-screen.webp";
 import bbtubeSmall from "@/assets/projects/bbtube-720.webp";
 import hakios from "@/assets/projects/hakios.webp";
+import hakiosScreen from "@/assets/projects/hakios-screen.webp";
 import hakiosSmall from "@/assets/projects/hakios-720.webp";
 import hrOnboarding from "@/assets/projects/hr-onboarding.webp";
 import hrOnboardingSmall from "@/assets/projects/hr-onboarding-720.webp";
@@ -16,20 +18,33 @@ export interface Project {
   github?: string;
   /** A running demo or the project's own website. */
   site?: { label: "Live demo" | "Website"; url: string };
-  /** Shown on the featured cards and at the top of a case study. */
-  image?: { src: string; srcSet: string; alt: string; width: number; height: number; style: { background: string } };
+  /** Shown in the hero and at the top of a case study. */
+  image?: Screenshot & { srcSet: string };
 }
 
+interface Screenshot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  style: { background: string };
+}
+
+/** Shown in the hero, running on a drawing of the machine it was built for. */
 export interface FeaturedProject extends Project {
+  machine: "PS5" | "Browser" | "Switch" | "BlackBerry" | "Xiaomi";
   image: NonNullable<Project["image"]>;
+  /** One screen cut from `image`, when that shows several. */
+  screen?: Screenshot;
 }
 
-/** The screenshot shrunk to 16x10, shown blurred until the real one loads. Made with Pillow: resize((16, 10)), WebP quality 50. */
+/** The screenshot shrunk to about 16x10, shown blurred until the real one loads. Made with Pillow: resize((16, 10)), WebP quality 50. */
 const blurred = (webp: string) => ({ background: `url(data:image/webp;base64,${webp}) left top / cover` });
 
 export const featuredProjects: FeaturedProject[] = [
   {
     title: "PS5 Themes",
+    machine: "PS5",
     description:
       "Custom home-screen themes for jailbroken PS5 consoles: backgrounds, icons, sounds, fonts and music, managed from the console, a phone or a computer. Themes are read-only overlays held in memory, so stopping the plugin returns the console to stock. More than 50 stars on GitHub.",
     tech: ["C", "JavaScript", "Python", "PS5 homebrew"],
@@ -45,6 +60,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     title: "HR Onboarding",
+    machine: "Browser",
     description:
       "Proof-of-concept HR platform with a Next.js workspace for HR and a React Native app for employees. Both share one Supabase backend with row-level security on every table and a full audit trail.",
     tech: ["Next.js", "React Native", "Expo", "Supabase", "TypeScript"],
@@ -60,6 +76,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     title: "MAME NX Reborn 2003 Plus",
+    machine: "Switch",
     description:
       "Standalone Nintendo Switch arcade emulator built on MAME2003-Plus, with no RetroArch or libretro at runtime. Adds a Switch system layer, a native game library, save states and performance management. Registers 5,238 of the core's 5,279 drivers.",
     tech: ["C/C++", "Nintendo Switch", "libnx", "devkitA64"],
@@ -75,6 +92,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     title: "bbtube",
+    machine: "BlackBerry",
     description:
       "Native YouTube app for the BlackBerry Bold 9780. A Java ME client draws every screen in the OS 6 style, while a Python server on a Mac searches, converts and streams video in a format the phone can decode.",
     tech: ["Java ME", "Python", "Invidious", "H.264"],
@@ -87,6 +105,35 @@ export const featuredProjects: FeaturedProject[] = [
       height: 736,
       style: blurred("UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAoAAsBMJYwC7AEN8F+blYAA4n/8Ye2qQBqqKAt+/ZKVtO87++ye9/fXICxjsDR/sfv0U/HWPw+fRIy787d0Sv/5eoS5uW+18DlGdu+AAA=="),
     },
+    screen: {
+      src: bbtubeScreen,
+      alt: "A video page in bbtube on the BlackBerry Bold 9780",
+      width: 482,
+      height: 366,
+      style: blurred("UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAwAAsBMJbACdAEWT2rGgEAAAP5PI2gTrXoP8M0ZJ+VZ65KPE1SesLLtgZQcpCJnX/EwbbO/pbHVL5ghS5Ei/9vIo2N/jof4Of/APb1BuwAAAAA="),
+    },
+  },
+  {
+    title: "HakiOS on the Xiaomi 12 Pro",
+    machine: "Xiaomi",
+    description:
+      "Port of HakiOS, which runs Apple's open-source XNU kernel on Android phones, to a new Qualcomm chip. The display, touch and rear flash work. Cameras, audio, Wi-Fi and GPS partly work.",
+    tech: ["C", "ARM64", "XNU kernel", "Device drivers"],
+    image: {
+      src: hakios,
+      srcSet: `${hakiosSmall} 720w, ${hakios} 1280w`,
+      alt: "The iOS 16.5 home screen captured on the Xiaomi 12 Pro, beside a photo of the HakiOS loader's start-up text on the phone",
+      width: 1280,
+      height: 800,
+      style: blurred("UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAoAAsBMJQBOgB6SB+I+R9AA/k+CuJv5NokegfXO1YqURTaui1oKP4tfcK3cnKNWUVJaeF8YUIdKkY1qDNi9/fAphAFbGNg6BrIXhU0HQAAA"),
+    },
+    screen: {
+      src: hakiosScreen,
+      alt: "The iOS 16.5 home screen captured on the Xiaomi 12 Pro",
+      width: 324,
+      height: 722,
+      style: blurred("UklGRpoAAABXRUJQVlA4II4AAADQBACdASoIABIAPtFUpEuoJKOhsAgBABoJbACdMoMYLIBz4GmAASeiRIrUs6ecSAD9Rxe98+E+gQbBT1RTyafc0IJ9Q1SJi7nfh2NGpev8iV9dKZU3rW3y2KxJLHsw9O6FG7CcxLxb3tqngXvfVrwf//eWcZlIYw2nqb0H1qo/U3oBP0u7dlf9wePpoAAA"),
+    },
   },
 ];
 
@@ -94,20 +141,6 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
   {
     name: "Consoles and devices",
     projects: [
-      {
-        title: "HakiOS on the Xiaomi 12 Pro",
-        description:
-          "Port of HakiOS, which runs Apple's open-source XNU kernel on Android phones, to a new Qualcomm chip. The display, touch and rear flash work. Cameras, audio, Wi-Fi and GPS partly work.",
-        tech: ["C", "ARM64", "XNU kernel", "Device drivers"],
-        image: {
-          src: hakios,
-          srcSet: `${hakiosSmall} 720w, ${hakios} 1280w`,
-          alt: "The iOS 16.5 home screen captured on the Xiaomi 12 Pro, beside a photo of the HakiOS loader's start-up text on the phone",
-          width: 1280,
-          height: 800,
-          style: blurred("UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAoAAsBMJQBOgB6SB+I+R9AA/k+CuJv5NokegfXO1YqURTaui1oKP4tfcK3cnKNWUVJaeF8YUIdKkY1qDNi9/fAphAFbGNg6BrIXhU0HQAAA"),
-        },
-      },
       {
         title: "postmarketOS on the Xiaomi 12 Pro",
         description:

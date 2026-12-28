@@ -31,7 +31,7 @@ const staticPages = (): Plugin => ({
         if (!html.includes(from)) throw new Error(`static-pages: index.html no longer contains ${from}`);
         html = html.replaceAll(from, to);
       };
-      swap("Al Zadid Yusuf — Software Engineer", `${project} case study — Al Zadid Yusuf`);
+      swap("Al Zadid Yusuf, Software Engineer", `${project} case study, Al Zadid Yusuf`);
       swap(
         "Software engineer open to roles worldwide, building web and mobile apps, IoT systems, and native software for consoles and phones.",
         description

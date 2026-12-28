@@ -16,8 +16,8 @@ const Index = () => {
   return (
     <PageShell>
       <Hero />
-      <Projects />
       <About />
+      <Projects />
       <Skills />
       <Certifications />
       <Contact />
