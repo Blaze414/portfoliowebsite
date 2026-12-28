@@ -232,7 +232,7 @@ Choosing a machine lifts it into place in 400ms while the last one fades. Nothin
 - **Buttons:** `btn-solid` for the one main action in a group, `btn-line` for the others, `btn-line-sm` in toolbars. All have a border, so they share a height.
 - **Copy button:** copies the email address. Its icon turns into a tick and "Copied" shows above it for two seconds, or "Copy failed".
 - **Icon buttons:** `btn-icon`, a 44px square with a 20px icon.
-- **Icons:** [Tabler](https://tabler.io/icons) outline only, including logos. 16px beside text and 20px (`w-5 h-5`) alone in a button, always in the text's colour. `.tabler-icon` sets the 1.75 stroke. Use one only where it says what a link does or where it goes.
+- **Icons:** [Tabler](https://tabler.io/icons) outline only, including logos. The one exception is the PlayStation mark in the machine picker, from Simple Icons, because Tabler has none and a TV icon would say "television". 16px beside text and 20px (`w-5 h-5`) alone in a button, always in the text's colour. `.tabler-icon` sets the 1.75 stroke. Use one only where it says what a link does or where it goes.
 - **Screenshots:** a tiny blurred copy (`blurred` in `src/data/projects.ts`) fills the space until the real one loads. A new screenshot needs its own.
 - **Text links:** `text-link` for links that stand alone. It is 44px high, with side padding that widens the target without moving the text.
 - **Machines:** the picker in `Machines.tsx`, one featured project per machine. It is a tab list, so arrow keys work. All panels share one grid cell and the stage has a fixed height, so switching never moves the page. A new machine needs an entry in `machines`, a drawing in `src/index.css` and a screenshot in the shape of its screen.
