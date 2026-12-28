@@ -149,6 +149,13 @@ export const projectGroups: { name: string; projects: Project[] }[] = [
         github: "https://github.com/Blaze414/postmarketOS-zeus",
       },
       {
+        title: "Barry Desktop",
+        description:
+          "Mac app for the BlackBerry Bold 9780, built on the open-source Barry USB tools. Shows the phone's details, lists its apps and takes screenshots. Installing apps and making backups are built in, but not yet tried on a phone from the app.",
+        tech: ["Rust", "egui", "macOS", "USB"],
+        github: "https://github.com/Blaze414/barry-desktop",
+      },
+      {
         title: "LumiTube",
         description:
           "YouTube app for Windows 10 Mobile, built for the Lumia 640. A signed UWP client for Invidious with HD playback, captions, subscriptions and history.",
